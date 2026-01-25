@@ -1,0 +1,68 @@
+@import url("../vars.css");
+
+/* #region map-all */
+
+/**
+ * 大屏 3D 地图组件样式规范
+ *
+ * 基于 Three.js 实现的 3D 地图效果
+ * 包含：地图底座、区域柱状图、发光边框、选中高亮等
+ */
+
+/* 地图容器 */
+.screen-map {
+  --map-bg: var(--screen-bg-color);
+  --map-base-color: #4a8be5;
+  --map-base-side-color: #1a4a80;
+  --map-border-color: #6bb3f0;
+  --map-bar-color: #4a9bff;
+  --map-bar-selected-color: #8fcfff;
+  --map-glow-color: rgba(79, 172, 255, 0.6);
+  --map-marker-color: #ffc107;
+  --map-label-color: #ffffff;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  background: var(--map-bg);
+}
+
+/* 3D 地图容器 */
+.screen-map-3d-container {
+  position: relative;
+  width: 100%;
+  background: var(--screen-bg-color, #0a1628);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.screen-map-3d {
+  width: 100%;
+  height: 500px;
+}
+
+/* 地图信息面板 */
+.screen-map-info {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 16px;
+  background: rgba(31, 120, 255, 0.2);
+  border: 1px solid rgba(31, 120, 255, 0.5);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.screen-map-info-label {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.screen-map-info-value {
+  color: #4facff;
+  font-weight: 500;
+}
+
+/* #endregion map-all */
+

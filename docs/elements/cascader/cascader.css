@@ -1,0 +1,351 @@
+@import url("../vars.css");
+
+/* #region cascader-all */
+@import "../checkbox/checkbox.css";
+
+/* 级联选择器容器 */
+.hnui-cascader {
+  --hnui-cascader-font-size: 14px;
+  --hnui-cascader-font-size-lg: 16px;
+  --hnui-cascader-font-size-sm: 12px;
+  --hnui-cascader-height: 28px;
+  --hnui-cascader-height-lg: 40px;
+  --hnui-cascader-height-sm: 24px;
+
+  position: relative;
+  display: inline-block;
+  width: 280px;
+  box-sizing: border-box;
+}
+
+/* 级联选择器输入区域 */
+.hnui-cascader-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 30px 0 8px;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  background-color: transparent;
+  color: var(--hnui-text-color);
+  cursor: pointer;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.hnui-cascader-selector-hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+/* 选择器文本 */
+.hnui-cascader-selection-text {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* placeholder 样式 */
+.hnui-cascader-selection-placeholder {
+  opacity: 0.4;
+  color: var(--hnui-neutral-color-2);
+}
+
+/* 箭头图标容器 */
+.hnui-cascader-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--hnui-neutral-color-4);
+  font-size: 12px;
+  transition: transform 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+  cursor: not-allowed;
+}
+
+/* 展开时箭头旋转 */
+.hnui-cascader.hnui-cascader-open .hnui-cascader-arrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Hover 状态 */
+.hnui-cascader-selector:hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+/* Focus 状态 */
+.hnui-cascader.hnui-cascader-focused .hnui-cascader-selector,
+.hnui-cascader.hnui-cascader-open .hnui-cascader-selector {
+  z-index: 1;
+  border-color: var(--hnui-brand-color-normal);
+}
+
+/* Disabled 状态 */
+.hnui-cascader.hnui-cascader-disabled .hnui-cascader-selector {
+  background: var(--hnui-disabled-bg-color);
+  color: var(--hnui-disabled-color);
+  cursor: not-allowed;
+}
+
+/* 下拉菜单容器 */
+.hnui-cascader-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1050;
+  min-height: 160px;
+  background: transparent;
+  box-sizing: border-box;
+  display: none;
+}
+
+/* 展开时显示下拉菜单 */
+.hnui-cascader.hnui-cascader-open .hnui-cascader-dropdown {
+  display: flex;
+}
+
+/* 展示模式 - 下拉菜单占位而非浮起 */
+.hnui-cascader.hnui-cascader-demo .hnui-cascader-dropdown {
+  position: static;
+  margin-top: 4px;
+  display: flex;
+  background: transparent;
+}
+
+/* 级联面板容器 */
+.hnui-cascader-panels {
+  display: flex;
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  background: var(--hnui-color-white);
+}
+
+.hnui-cascader-panels-single {
+  flex: none;
+}
+
+/* 单个级联面板 */
+.hnui-cascader-panel {
+  flex-shrink: 0;
+  width: 212px;
+  min-height: 160px;
+  max-height: 256px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: var(--hnui-color-white);
+}
+
+.hnui-cascader-panel:last-child {
+  border-right: none;
+}
+
+/* 级联菜单列表 */
+.hnui-cascader-panel .hnui-cascader-panel-list {
+  margin: 0 !important;
+  padding: 6px !important;
+  list-style: none;
+}
+
+/* 级联菜单项 */
+.hnui-cascader-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+  box-sizing: border-box;
+  user-select: none;
+  margin-top: 4px !important;
+}
+
+/* 菜单项内容 */
+.hnui-cascader-option-content {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--hnui-neutral-color-2);
+  opacity: 0.9;
+  vertical-align: middle;
+}
+
+/* 菜单项 Hover 状态 */
+.hnui-cascader-option:hover {
+  background-color: var(--hnui-info-bg);
+}
+.hnui-cascader-option-hover {
+  background-color: var(--hnui-info-bg);
+}
+
+/* 菜单项选中状态 */
+.hnui-cascader-option.hnui-cascader-option-selected {
+  background-color: var(--hnui-brand-color9);
+}
+
+.hnui-cascader-option.hnui-cascader-option-selected .hnui-cascader-option-content {
+  color: var(--hnui-brand-color-normal);
+  opacity: 1;
+}
+
+/* 菜单项激活状态（父级被选中） */
+.hnui-cascader-option.hnui-cascader-option-active {
+  background-color: var(--hnui-brand-color9);
+}
+
+.hnui-cascader-option.hnui-cascader-option-active .hnui-cascader-option-content {
+  color: var(--hnui-brand-color-normal);
+  opacity: 1;
+}
+
+/* 菜单项禁用状态 */
+.hnui-cascader-option.hnui-cascader-option-disabled {
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+.hnui-cascader-option.hnui-cascader-option-disabled .hnui-cascader-option-content {
+  color: var(--hnui-disabled-color);
+  opacity: 1;
+}
+
+.hnui-cascader-option.hnui-cascader-option-disabled:hover {
+  background-color: transparent;
+}
+
+/* 展开图标 - 有子级的项显示右箭头 */
+.hnui-cascader-option-expand-icon {
+  flex-shrink: 0;
+  margin-left: 8px;
+  color: var(--hnui-neutral-color-5);
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.9;
+  transition: color 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+}
+
+.hnui-cascader-option.hnui-cascader-option-active .hnui-cascader-option-expand-icon,
+.hnui-cascader-option.hnui-cascader-option-selected .hnui-cascader-option-expand-icon {
+  color: var(--hnui-brand-color-normal);
+  opacity: 1;
+}
+
+.hnui-cascader-option.hnui-cascader-option-disabled .hnui-cascader-option-expand-icon {
+  color: var(--hnui-disabled-color);
+  opacity: 1;
+}
+
+/* 多选模式样式 */
+.hnui-cascader.hnui-cascader-multiple .hnui-cascader-selector {
+  padding: 4px 30px 4px 10px;
+  min-height: 32px;
+  height: auto;
+}
+
+/* 多选标签容器 */
+.hnui-cascader-selection-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+}
+
+/* 多选标签 */
+.hnui-cascader-selection-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 0;
+  background-color: var(--hnui-neutral-color-7);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--hnui-neutral-color-2);
+  box-sizing: border-box;
+}
+
+.hnui-cascader-selection-tag-content {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 多选标签关闭按钮 */
+.hnui-cascader-selection-tag-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  color: var(--hnui-neutral-color-4);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.hnui-cascader-selection-tag-close:hover {
+  color: var(--hnui-neutral-color-2);
+}
+
+/* 多选模式下的复选框 */
+.hnui-cascader.hnui-cascader-multiple .hnui-cascader-option {
+  padding-left: 8px;
+}
+
+/* 尺寸变体 */
+/* Small 尺寸 - 24px */
+.hnui-cascader.hnui-cascader-sm .hnui-cascader-selector {
+  height: var(--hnui-cascader-height-sm);
+  font-size: var(--hnui-cascader-font-size-sm);
+  padding: 0 24px 0 8px;
+}
+
+.hnui-cascader.hnui-cascader-sm .hnui-cascader-option {
+  height: var(--hnui-cascader-height-sm);
+}
+.hnui-cascader.hnui-cascader-sm .hnui-cascader-option-content {
+  font-size: var(--hnui-cascader-font-size-sm);
+}
+
+.hnui-cascader.hnui-cascader-sm .hnui-cascader-arrow {
+  right: 8px;
+}
+
+.hnui-cascader.hnui-cascader-sm.hnui-cascader-multiple .hnui-cascader-selector {
+  height: var(--hnui-cascader-height-sm);
+  padding: 2px 24px 2px 8px;
+}
+
+/* Large 尺寸 - 40px */
+.hnui-cascader.hnui-cascader-lg .hnui-cascader-selector {
+  height: var(--hnui-cascader-height-lg);
+  font-size: var(--hnui-cascader-font-size-lg);
+  padding: 0 34px 0 12px;
+}
+.hnui-cascader.hnui-cascader-lg .hnui-cascader-option {
+  height: var(--hnui-cascader-height-lg);
+}
+.hnui-cascader.hnui-cascader-lg .hnui-cascader-option-content {
+  font-size: var(--hnui-cascader-font-size-lg);
+}
+
+.hnui-cascader.hnui-cascader-lg .hnui-cascader-arrow {
+  right: 12px;
+}
+
+.hnui-cascader.hnui-cascader-lg.hnui-cascader-multiple .hnui-cascader-selector {
+  height: var(--hnui-cascader-height-lg);
+  padding: 6px 34px 6px 12px;
+}
+
+/* #endregion cascader-all */

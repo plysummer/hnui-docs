@@ -1,0 +1,179 @@
+@import '../vars.css';
+
+/* #region alert-all */
+
+/* 警告提示容器 */
+.hn-alert {
+  position: relative;
+  padding: 0 16px;
+  min-height: 48px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+/* 警告提示图标 */
+.hn-alert-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 警告提示内容 */
+.hn-alert-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.hn-alert-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  margin: 0 0 4px 0;
+  color: #ffffff;
+}
+
+.hn-alert-description {
+  font-size: 14px;
+  line-height: 22px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 警告提示操作区 */
+.hn-alert-action {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hn-alert-link {
+  background: none;
+  border: none;
+  color: var(--hn-color-auxiliary-cyan);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+}
+
+.hn-alert-link:hover {
+  opacity: 0.8;
+}
+
+.hn-alert-close {
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.hn-alert-close:hover {
+  color: rgba(255, 255, 255, 1);
+}
+
+/* 成功样式 */
+.hn-alert--success {
+  background: rgba(0, 128, 64, 0.15);
+  border: 1px solid rgba(0, 255, 77, 0.5);
+}
+
+.hn-alert--success .hn-alert-icon {
+  color: var(--hn-color-success);
+}
+
+.hn-alert--success .hn-alert-title,
+.hn-alert--success .hn-alert-description {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 警告样式 */
+.hn-alert--warning {
+  background: rgba(102, 85, 0, 0.3);
+  border: 1px solid rgba(255, 195, 0, 0.5);
+}
+
+.hn-alert--warning .hn-alert-icon {
+  color: var(--hn-color-warning);
+}
+
+.hn-alert--warning .hn-alert-title,
+.hn-alert--warning .hn-alert-description {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 信息样式 */
+.hn-alert--info {
+  background: rgba(33, 79, 127, 0.3);
+  border: 1px solid rgba(67, 159, 255, 0.5);
+}
+
+.hn-alert--info .hn-alert-icon {
+  color: var(--hn-color-primary);
+}
+
+.hn-alert--info .hn-alert-title,
+.hn-alert--info .hn-alert-description {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 错误样式 */
+.hn-alert--error {
+  background: rgba(128, 16, 36, 0.3);
+  border: 1px solid rgba(255, 31, 71, 0.5);
+}
+
+.hn-alert--error .hn-alert-icon {
+  color: var(--hn-color-danger);
+}
+
+.hn-alert--error .hn-alert-title,
+.hn-alert--error .hn-alert-description {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 大尺寸样式（用于详细提示） */
+.hn-alert--large {
+  padding: 16px 20px;
+  min-height: auto;
+  align-items: flex-start;
+}
+
+.hn-alert--large .hn-alert-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.hn-alert--large .hn-alert-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.hn-alert--large .hn-alert-description {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* #endregion alert-all */

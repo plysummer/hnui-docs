@@ -1,0 +1,16 @@
+@import url("../vars.css");
+
+.icons {
+  display: flex;
+  gap: 8px;
+  max-width: 600px;
+  flex-wrap: wrap;
+}
+
+/* #region icon-all */
+.hnui-icon {
+  height: 24px;
+  font-size: 16px;
+  color: var(--hnui-neutral-color-4);
+}
+/* #endregion icon-all */

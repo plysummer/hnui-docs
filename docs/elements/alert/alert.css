@@ -1,0 +1,118 @@
+@import url("../vars.css");
+.docs-demo-items-alert {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* #region alert-all */
+.hnui-alert {
+  /* Alert 组件颜色变量 */
+  --hnui-alert-info-bg: var(--hnui-brand-color9);
+  --hnui-alert-info-border: var(--hnui-brand-color6);
+  --hnui-alert-success-bg: #e6f7f1;
+  --hnui-alert-success-border: #b3e8d9;
+  --hnui-alert-warning-bg: #fffbe6;
+  --hnui-alert-warning-border: #ffe8a8;
+  --hnui-alert-danger-bg: #ffe6e6;
+  --hnui-alert-danger-border: #ffb3b3;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 22px;
+  box-sizing: border-box;
+  transition: all 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+}
+
+/* Alert 文本容器 */
+.hnui-alert-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Alert 图标 */
+.hnui-alert-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.hnui-alert-icon .hnui-icon {
+  height: 16px;
+}
+
+/* Alert 文字 */
+.hnui-alert-message {
+  flex: 1;
+}
+
+.hnui-alert-icon:hover {
+  opacity: 0.7;
+}
+
+.hnui-alert-with-icon .hnui-alert-content {
+  gap: 4px
+}
+
+/* ========== Info 蓝色 ========== */
+
+.hnui-alert-info {
+  background-color: var(--hnui-alert-info-bg);
+  color: var(--hnui-info-color);
+  border: 1px solid var(--hnui-alert-info-border);
+}
+
+.hnui-alert-info .hnui-alert-icon {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-alert-info .hnui-alert-icon:hover {
+  color: var(--hnui-info-hover-color);
+}
+
+/* ========== Success 绿色 ========== */
+
+.hnui-alert-success {
+  background-color: var(--hnui-alert-success-bg);
+  color: var(--hnui-success-color);
+  border: 1px solid var(--hnui-alert-success-border);
+}
+
+.hnui-alert-success .hnui-alert-icon:hover {
+  color: var(--hnui-success-hover-color);
+}
+
+/* ========== Warning 黄色 ========== */
+
+.hnui-alert-warning {
+  background-color: var(--hnui-alert-warning-bg);
+  color: var(--hnui-warning-color);
+  border: 1px solid var(--hnui-alert-warning-border);
+}
+
+.hnui-alert-warning .hnui-alert-icon:hover {
+  color: var(--hnui-warning-hover-color);
+}
+
+/* ========== Danger 红色 ========== */
+
+.hnui-alert-danger {
+  background-color: var(--hnui-alert-danger-bg);
+  color: var(--hnui-danger-color);
+  border: 1px solid var(--hnui-alert-danger-border);
+}
+
+.hnui-alert-danger .hnui-alert-icon:hover {
+  color: var(--hnui-danger-hover-color);
+}
+
+/* #endregion alert-all */

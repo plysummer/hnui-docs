@@ -1,0 +1,146 @@
+@import url("../vars.css");
+
+/* #region link-all */
+
+.hnui-link {
+  --hnui-link-font-family: "DIN";
+  --hnui-link-font-size: 14px;
+  --hnui-link-font-weight: 400;
+
+  --hnui-link-transparent: var(--hnui-control-transparent);
+  --hnui-link-color: var(--hnui-brand-color-normal);
+  --hnui-link-hover-color: var(--hnui-brand-color-hover);
+  --hnui-link-active-color: var(--hnui-brand-color-active);
+  --hnui-link-disabled-color: var(--hnui-brand-color-disabled);
+
+  --hnui-link-disabled-opacity: 0.24;
+
+  display: inline-block;
+  font-family: var(--hnui-link-font-family);
+  font-size: var(--hnui-link-font-size);
+  font-weight: var(--hnui-link-font-weight);
+  color: var(--hnui-link-color) !important;
+  text-align: center;
+  text-decoration: none !important;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.hnui-link:hover:not(.hover-underline),
+.hnui-link.hover:not(.hover-underline) {
+  color: var(--hnui-link-hover-color);
+}
+
+.hnui-link.hover-color-underline,
+.hnui-link.hover-underline:hover {
+  position: relative;
+  color: var(--hnui-link-color);
+}
+
+.hnui-link.hover-color-underline:after,
+.hnui-link.hover-underline:hover:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  bottom: 0;
+  opacity: 1;
+  border-bottom: 1px solid var(--hnui-link-color);
+  transition: all 0.25s linear;
+}
+
+.hnui-link.hover-color-underline:hover:after {
+  border-color: var(--hnui-link-hover-color);
+}
+
+.hnui-link.disabled,
+.hnui-link:disabled,
+fieldset:disabled .hnui-link {
+  color: var(--hnui-link-disabled-color);
+  pointer-events: none;
+  opacity: var(--hnui-link-disabled-opacity);
+}
+
+.hnui-link.dashed {
+  border-style: dashed;
+}
+
+.hnui-link-check:checked + .hnui-link,
+.hnui-link.active,
+.hnui-link.show,
+.hnui-link:first-child:active,
+:not(.hnui-link-check) + .hnui-link:active {
+  color: var(--hnui-link-active-color);
+}
+
+.hnui-link-primary {
+  --hnui-link-color: var(--hnui-brand-color-normal);
+  --hnui-link-hover-color: var(--hnui-brand-color4);
+  --hnui-link-active-color: var(--hnui-brand-color-active);
+  --hnui-link-disabled-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-link-success {
+  --hnui-link-color: var(--hnui-success-color);
+  --hnui-link-hover-color: var(--hnui-success-hover-color);
+  --hnui-link-active-color: var(--hnui-success-active-color);
+  --hnui-link-disabled-color: var(--hnui-success-color);
+}
+
+.hnui-link-danger {
+  --hnui-link-color: var(--hnui-danger-color);
+  --hnui-link-hover-color: var(--hnui-danger-hover-color);
+  --hnui-link-active-color: var(--hnui-danger-active-color);
+  --hnui-link-disabled-color: var(--hnui-danger-color);
+}
+
+.hnui-link-warning {
+  --hnui-link-color: var(--hnui-warning-color);
+  --hnui-link-hover-color: var(--hnui-warning-hover-color);
+  --hnui-link-active-color: var(--hnui-warning-active-color);
+  --hnui-link-disabled-color: var(--hnui-warning-color);
+}
+
+.hnui-link-info {
+  --hnui-link-color: var(--hnui-info-color);
+  --hnui-link-hover-color: var(--hnui-info-hover-color);
+  --hnui-link-active-color: var(--hnui-info-active-color);
+  --hnui-link-disabled-color: var(--hnui-info-color);
+}
+
+.hnui-link.hnui-link-sm {
+  --hnui-link-font-size: 12px;
+}
+.hnui-link.hnui-link-lg {
+  --hnui-link-font-size: 16px;
+}
+
+.hnui-link .hnui-link-icon {
+  display: inline-block;
+  line-height: 0;
+}
+
+.hnui-link .hnui-link-icon > img {
+  width: var(--hnui-link-font-size);
+  height: var(--hnui-link-font-size);
+}
+.hnui-link.disabled .hnui-link-icon > img {
+  opacity: 0.24;
+}
+
+.hnui-link > .hnui-link-icon.hnui-link-loading-icon,
+.hnui-link > .hnui-link-icon:not(:last-child) {
+  margin-inline-end: 3px;
+}
+.hnui-link > .hnui-link-icon.hnui-link-loading-icon,
+.hnui-link > .hnui-link-icon:not(:first-child) {
+  margin-inline-start: 3px;
+}
+
+.hnui-link > * {
+  vertical-align: middle;
+}
+
+/* #endregion link-all */

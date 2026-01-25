@@ -1,0 +1,419 @@
+/* #region table-all */
+@import url("../vars.css");
+
+/* ============================================
+   表格容器
+   ============================================ */
+
+@import "../input/input.css";
+@import "../tag/tag.css";
+@import "../button/button.css";
+@import "../icon/icon.css";
+
+.hnui-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  background-color: transparent;
+  margin: 0 !important;
+}
+
+.hnui-table thead .hnui-icon{
+  display: inline-block;
+}
+
+
+.hnui-table-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* 滚动条样式 */
+.hnui-table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.hnui-table-wrapper::-webkit-scrollbar-track {
+  background: var(--hnui-neutral-color-7);
+  border-radius: 4px;
+}
+
+.hnui-table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--hnui-neutral-color-5);
+  border-radius: 4px;
+}
+
+.hnui-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--hnui-neutral-color-4);
+}
+
+/* ============================================
+   表头
+   ============================================ */
+.hnui-table th {
+  padding: 12px 16px;
+  height: 40px;
+  line-height: 40px;
+  text-align: left;
+  font-weight: 400;
+  color: var(--hnui-text-color);
+  border: 1px solid var(--hnui-border-color);
+  border-left: none;
+  white-space: nowrap;
+  background-color: #ebeff5;
+  vertical-align: center;
+}
+
+.hnui-table .hnui-table-th-label {
+  position: relative;
+  margin-left: 4px;
+  padding-right: 32px;
+}
+.hnui-table .hnui-table-th-label .hnui-icon {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.hnui-table th:first-child {
+  border-left: 1px solid var(--hnui-border-color);
+}
+
+/* ============================================
+   表体
+   ============================================ */
+.hnui-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.hnui-table tbody tr:hover {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.hnui-table tbody tr:hover td {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.hnui-table td {
+  padding: 0 12px;
+  height: 40px;
+  line-height: 40px;
+  border: 1px solid var(--hnui-border-color);
+  border-left: none;
+  border-top: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--hnui-color-white);
+}
+
+.hnui-table td:first-child {
+  border-left: 1px solid var(--hnui-border-color);
+}
+
+
+.hnui-table-striped tbody tr:nth-child(odd) td {
+  background-color: #F5F7FA !important;
+  /* 奇数行的背景色 */
+}
+
+.hnui-table-striped tbody tr:nth-child(even) td {
+  background-color: #FAFBFC !important;
+  /* 偶数行的背景色 */
+}
+
+.hnui-table-footer {
+  border: 1px solid var(--hnui-border-color);
+  border-top: none;
+  padding: 12px;
+}
+
+/* 文字换行 */
+.hnui-table.wrap td {
+  white-space: normal;
+  word-break: break-all;
+}
+
+/* ============================================
+   尺寸变体
+   ============================================ */
+
+/* 小尺寸 */
+.hnui-table-sm th,
+.hnui-table-sm td {
+  padding: 0 12px;
+  height: 36px;
+}
+
+/* 大尺寸 */
+.hnui-table-lg th,
+.hnui-table-lg td {
+  padding: 0 24px;
+  height: 52px;
+}
+
+/* 紧凑型 */
+.hnui-table-compact th,
+.hnui-table-compact td {
+  padding: 8px 12px;
+  height: 32px;
+}
+
+/* ============================================
+   单元格内容展示
+   ============================================ */
+.hnui-table-cell {
+  display: flex;
+  align-items: center;
+  width: 240px;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--hnui-border-color);
+  background-color: var(--hnui-color-white);
+  font-size: 14px;
+  color: var(--hnui-text-color);
+}
+
+.hnui-table-cell-input {
+  padding: 8px 10px;
+  height: auto;
+}
+.hnui-table-cell-icon .hnui-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.hnui-table-cell-lg {
+  height: 52px;
+  padding: 0 24px;
+}
+
+.hnui-table-cell-sm {
+  height: 36px;
+  padding: 0 12px;
+}
+
+/* 深色表头 */
+.hnui-table-dark-header thead {
+  background-color: #E8EAED;
+}
+
+.hnui-table-dark-header th {
+  color: var(--hnui-text-color);
+  font-weight: 500;
+}
+
+/* ============================================
+   选中状态
+   ============================================ */
+.hnui-table tbody tr.is-selected {
+  background-color: var(--hnui-brand-color8);
+}
+
+.hnui-table tbody tr.is-selected td {
+  background-color: var(--hnui-brand-color8);
+}
+
+.hnui-table tbody tr.is-selected:hover {
+  background-color: var(--hnui-brand-color7);
+}
+
+.hnui-table tbody tr.is-selected:hover td {
+  background-color: var(--hnui-brand-color7);
+}
+
+/* ============================================
+   自定义单元格颜色
+   ============================================ */
+
+/* 浅色系 */
+.hnui-table tbody .hnui-table-cell-color-yellow-light {
+  background-color: #FEF6E5 !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-green-light {
+  background-color: #2BA471 !important;
+  color: var(--hnui-color-white) !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-red-light {
+  background-color: #FEDCDC !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-blue-light {
+  background-color: #CCE0FF !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-gray-light {
+  background-color: #F5F7FA !important;
+}
+
+/* 中色系 */
+.hnui-table tbody .hnui-table-cell-color-yellow-medium {
+  background-color: #FEF6E5;
+}
+
+.hnui-table tbody .hnui-table-cell-color-green-medium {
+  background-color: #2BA471;
+  color: var(--hnui-color-white);
+}
+
+.hnui-table tbody .hnui-table-cell-color-red-medium {
+  background-color: #FEEDED !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-blue-medium {
+  background-color: #E9F1FF !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-gray-medium {
+  background-color: #FAFBFC !important;
+}
+
+/* 深色系 */
+.hnui-table tbody .hnui-table-cell-color-yellow-deep {
+  background-color: var(--hnui-color-white)BF3 !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-green-deep {
+  background-color: #F4FAF8 !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-red-deep {
+  background-color: var(--hnui-color-white)6F6 !important;
+}
+
+.hnui-table tbody .hnui-table-cell-color-blue-deep {
+  background-color: #F4F8FF !important;
+}
+
+/* 高亮色 */
+.hnui-table tbody .hnui-table-cell-highlight-warning {
+  background-color: #FAAD14;
+  color: var(--hnui-color-white);
+  border-radius: 4px;
+  padding: 2px 8px;
+  display: inline-block;
+}
+
+.hnui-table tbody .hnui-table-cell-highlight-primary {
+  background-color: var(--hnui-brand-color);
+  color: var(--hnui-color-white);
+  border-radius: 4px;
+  padding: 2px 8px;
+  display: inline-block;
+}
+
+.hnui-table tbody .hnui-table-cell-highlight-danger {
+  background-color: var(--hnui-danger-color);
+  color: var(--hnui-color-white);
+  border-radius: 4px;
+  padding: 2px 8px;
+  display: inline-block;
+}
+
+/* ============================================
+   加载状态
+   ============================================ */
+.hnui-table-loading {
+  position: relative;
+  min-height: 200px;
+}
+
+.hnui-table-footer-loading {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.hnui-table-loading-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hnui-brand-color);
+  font-size: 14px;
+}
+
+.hnui-table-loading-icon {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--hnui-neutral-color-6);
+  border-top-color: var(--hnui-brand-color);
+  border-radius: 50%;
+  animation: hnui-table-spin 0.8s linear infinite;
+}
+
+@keyframes hnui-table-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   复选框列
+   ============================================ */
+.hnui-table-checkbox {
+  width: 40px;
+  text-align: center;
+}
+
+/* ============================================
+   固定列
+   ============================================ */
+
+/* 右侧固定列 */
+.hnui-table th.hnui-table-fixed-right,
+.hnui-table td.hnui-table-fixed-right {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  border-left: 1px solid var(--hnui-border-color);
+}
+
+/* ============================================
+   操作列
+   ============================================ */
+.hnui-table-actions {
+  display: flex;
+  gap: 16px;
+}
+.hnui-table-cell-ellipsis {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hnui-table-action-link {
+  color: var(--hnui-brand-color);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hnui-table-action-link:hover {
+  color: var(--hnui-brand-color-hover);
+}
+
+.hnui-table-footer-loading-center {
+  margin: 48px 0;
+}
+
+/* ============================================
+   空状态
+   ============================================ */
+.hnui-table-empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--hnui-neutral-color-4);
+}
+
+/* #endregion table-all */

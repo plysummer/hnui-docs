@@ -1,0 +1,9 @@
+@import url("./HnuiIcon/iconfont.css");
+
+[class*="hnui-icon-"],
+[class^="hnui-icon-"] {
+  font-family: "HnuiIcon" !important;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

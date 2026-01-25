@@ -1,0 +1,165 @@
+@import '../vars.css';
+
+/* #region table-all */
+
+/* 表格基础样式 */
+.hn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--hn-font-family-cn);
+  font-size: var(--hn-font-size-body);
+}
+
+/* 表头 */
+.hn-table thead {
+  background: #072652 !important;
+  box-shadow: inset 0px -1px 0px 0px rgba(0, 0, 0, 0.06);
+}
+
+.hn-table thead tr,
+.hn-table thead th {
+  background: #072652 !important;
+  border-color: rgba(67, 159, 255, 0.2) !important;
+}
+
+.hn-table thead th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: var(--hn-font-weight-medium);
+  color: var(--hn-color-text-gray);
+  border-bottom: 1px solid rgba(67, 159, 255, 0.2);
+  white-space: nowrap;
+}
+
+/* 表格行 */
+.hn-table tbody tr {
+  background: transparent;
+  transition: background-color 0.2s ease;
+  border-color: rgba(67, 159, 255, 0.2) !important;
+}
+
+.hn-table tbody tr:hover {
+  background: rgba(67, 159, 255, 0.08);
+}
+
+.hn-table tbody tr.selected {
+  background: rgba(67, 159, 255, 0.12);
+}
+
+/* 表格单元格 */
+.hn-table td {
+  padding: 12px 16px;
+  color: var(--hn-color-text-white);
+  border-bottom: 1px solid rgba(67, 159, 255, 0.2);
+  border-color: rgba(67, 159, 255, 0.2) !important;
+}
+
+/* 复选框列 */
+.hn-table-checkbox {
+  width: 48px;
+  text-align: center;
+}
+
+.hn-table-checkbox input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(67, 159, 255, 0.5);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  vertical-align: middle;
+}
+
+.hn-table-checkbox input[type='checkbox']:hover {
+  border-color: var(--hn-color-primary);
+}
+
+.hn-table-checkbox input[type='checkbox']:checked {
+  background: var(--hn-color-primary);
+  border-color: var(--hn-color-primary);
+}
+
+.hn-table-checkbox input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* 状态指示器 */
+.hn-table-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hn-table-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hn-table-status.online::before {
+  background: var(--hn-color-success);
+  box-shadow: 0 0 6px var(--hn-color-success);
+}
+
+.hn-table-status.error::before {
+  background: var(--hn-color-warning);
+  box-shadow: 0 0 6px var(--hn-color-warning);
+}
+
+.hn-table-status.offline::before {
+  background: var(--hn-color-text-gray);
+}
+
+/* 操作按钮 */
+.hn-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hn-table-action {
+  color: var(--hn-color-primary);
+  cursor: pointer;
+  font-size: var(--hn-font-size-body);
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.hn-table-action:hover {
+  color: var(--hn-color-auxiliary-blue);
+}
+
+.hn-table-action.danger {
+  color: var(--hn-color-danger);
+}
+
+.hn-table-action.danger:hover {
+  color: #ff4d6a;
+}
+
+.hn-table-action.more {
+  color: var(--hn-color-text-gray);
+  letter-spacing: 2px;
+}
+
+/* 时间列 - 使用等宽数字字体 */
+.hn-table-time {
+  font-family: var(--hn-font-family-num);
+  color: var(--hn-color-text-gray);
+}
+/* #endregion table-all */

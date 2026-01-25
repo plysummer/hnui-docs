@@ -1,0 +1,340 @@
+@import url("../vars.css");
+
+/* #region search-all */
+
+/* 基础搜索框 */
+.hnui-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  max-width: 350px;
+  box-sizing: border-box;
+}
+
+.hnui-search-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  background-color: transparent;
+  transition: border cubic-bezier(0.38, 0, 0.24, 1) 0.2s, box-shadow cubic-bezier(0.38, 0, 0.24, 1) 0.2s;
+  box-sizing: border-box;
+}
+
+.hnui-search-wrapper:hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-search-focus .hnui-search-wrapper{
+  border-color: var(--hnui-brand-color-normal);
+}
+
+
+.hnui-search-wrapper:focus-within {
+  border-color: var(--hnui-brand-color-normal);
+  box-shadow: 0 0 0 2px var(--hnui-brand-color9);
+}
+
+.hnui-search-input {
+  flex: 1;
+  height: 100%;
+  padding: 0 10px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--hnui-text-color);
+  font-size: 14px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.hnui-search-input::placeholder {
+  color: var(--hnui-neutral-color-4);
+}
+
+/* 搜索图标 */
+.hnui-search-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--hnui-neutral-color-4);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s;
+  border-radius: 4px;
+  margin: 0 4px;
+}
+
+.hnui-search-icon:hover {
+  color: var(--hnui-neutral-color-3);
+  background-color: var(--hnui-neutral-color-6);
+}
+
+.hnui-search-focus .hnui-search-icon{
+  color: var(--hnui-neutral-color-3);
+  background-color: var(--hnui-neutral-color-6);
+}
+
+/* 前置图标 */
+.hnui-search-prefix {
+  padding-left: 2px;
+}
+
+/* 后置图标 */
+.hnui-search-suffix {
+  padding-right: 2px;
+}
+
+.hnui-search-prefix + .hnui-search-input {
+  padding-left: 0;
+}
+
+.hnui-search-input:has(+ .hnui-search-suffix) {
+  padding-right: 0;
+}
+
+/* 清空按钮 */
+.hnui-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+  color: var(--hnui-neutral-color-4);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 50%;
+  background-color: var(--hnui-neutral-color-6);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.hnui-search-clear:hover {
+  color: var(--hnui-neutral-color-3);
+  background-color: var(--hnui-neutral-color-5);
+}
+
+/* 无边框搜索框 */
+.hnui-search-borderless .hnui-search-wrapper {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.hnui-search-borderless .hnui-search-wrapper:hover {
+  background-color: transparent;
+}
+
+.hnui-search-borderless .hnui-search-wrapper:focus-within {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* 批量搜索框 */
+
+.hnui-search-batch .hnui-search-wrapper {
+  height: auto;
+  min-height: 120px;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 8px;
+}
+
+.hnui-search-batch .hnui-search-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 80px;
+  padding: 4px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: var(--hnui-text-color);
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.hnui-search-batch .hnui-search-textarea::placeholder {
+  color: var(--hnui-neutral-color-4);
+}
+
+.hnui-search-batch .hnui-search-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.hnui-search-batch .hnui-search-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  background-color: var(--hnui-brand-color-normal);
+  color: #fff;
+  font-size: 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.hnui-search-batch .hnui-search-button:hover {
+  background-color: var(--hnui-brand-color5);
+}
+
+/* 批量搜索框联想样式 */
+.hnui-search-batch .hnui-search-wrapper {
+  padding: 8px;
+  padding-right: 32px;
+}
+
+.hnui-search-batch .hnui-search-batch-icon {
+  position: absolute;
+  top: 4px;
+  right: 0;
+}
+
+.hnui-search-batch .hnui-search-textarea {
+  padding: 0;
+}
+
+.hnui-search-wrapper.focus {
+  border-color: var(--hnui-brand-color-normal);
+  box-shadow: 0 0 0 2px var(--hnui-brand-color9);
+}
+
+/* 下拉联想列表 */
+.hnui-search-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.hnui-search-dropdown-item {
+  padding: 8px 12px;
+  color: var(--hnui-text-color);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.hnui-search-dropdown-item:hover {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.hnui-search-dropdown-item-highlight {
+  color: var(--hnui-brand-color-normal);
+  font-weight: 500;
+}
+
+/* 带标签的搜索框 */
+.hnui-search-tags {
+  max-width: 100%;
+}
+
+.hnui-search-tags .hnui-search-wrapper {
+  height: auto;
+  min-height: 32px;
+  padding: 4px 32px 4px 4px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.hnui-search-tags .hnui-search-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  background-color: var(--hnui-neutral-color-7);
+  color: var(--hnui-text-color);
+  font-size: 13px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hnui-search-tags .hnui-search-tag-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  color: var(--hnui-neutral-color-4);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.hnui-search-tags .hnui-search-tag-close:hover {
+  color: var(--hnui-neutral-color-2);
+}
+
+.hnui-search-tags .hnui-search-input {
+  flex: 1;
+  min-width: 100px;
+  height: 24px;
+  padding: 0 4px;
+}
+
+.hnui-search-tags .hnui-search-icon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-search-borderless .hnui-search-wrapper {
+  background-color: transparent;
+}
+
+.dark .hnui-search-borderless .hnui-search-wrapper:hover {
+  background-color: transparent;
+}
+
+.dark .hnui-search-dropdown {
+  background: var(--hnui-neutral-color-8);
+  border-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-search-dropdown-item:hover {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.dark .hnui-search-tags .hnui-search-tag {
+  background-color: var(--hnui-neutral-color-6);
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-search-clear {
+  background-color: var(--hnui-neutral-color-5);
+  color: var(--hnui-neutral-color-3);
+}
+
+.dark .hnui-search-clear:hover {
+  background-color: var(--hnui-neutral-color-4);
+  color: var(--hnui-neutral-color-2);
+}
+
+/* #endregion search-all */

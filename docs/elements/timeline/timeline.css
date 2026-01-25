@@ -1,0 +1,260 @@
+@import url("../vars.css");
+
+/* #region timeline-all */
+
+/* ========== Timeline 时间轴基础样式 ========== */
+
+.hnui-timeline {
+  --hnui-timeline-dot-size: 10px;
+  --hnui-timeline-dot-border-width: 2px;
+  --hnui-timeline-line-width: 1px;
+  --hnui-timeline-spacing: 24px;
+  --hnui-timeline-dot-color: var(--hnui-brand-color);
+  --hnui-timeline-line-color: var(--hnui-border-color);
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== 垂直时间轴 ========== */
+
+.hnui-timeline-item {
+  margin-top: 0;
+  position: relative;
+  padding-bottom: var(--hnui-timeline-spacing);
+  padding-left: 24px;
+  min-width: 200px;
+}
+
+.hnui-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* 时间轴线 */
+.hnui-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: calc(var(--hnui-timeline-dot-size) + 8px);
+  bottom: 0;
+  width: var(--hnui-timeline-line-width);
+  background-color: var(--hnui-timeline-line-color);
+}
+
+.hnui-timeline-item:last-child::before {
+  display: none;
+}
+
+/* 时间轴节点 */
+.hnui-timeline-item-dot {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: var(--hnui-timeline-dot-size);
+  height: var(--hnui-timeline-dot-size);
+  border-radius: 50%;
+  border: var(--hnui-timeline-dot-border-width) solid var(--hnui-timeline-dot-color);
+  background-color: var(--hnui-color-white);
+  z-index: 1;
+}
+
+/* 自定义节点图标 */
+.hnui-timeline-item-dot-custom {
+  position: absolute;
+  left: -3px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--hnui-timeline-dot-color);
+  background-color: var(--hnui-color-white);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.hnui-timeline-item-dot-custom .hnui-icon {
+  font-size: 16px;
+}
+
+/* 时间轴内容 */
+.hnui-timeline-item-content {
+  position: relative;
+  top: -2px;
+}
+
+.hnui-timeline-item-title {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--hnui-neutral-color-2);
+  font-weight: normal;
+}
+
+.hnui-timeline-item-time {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--hnui-neutral-color-4);
+}
+
+/* ========== 主题色变体 ========== */
+
+/* 品牌色（默认） */
+.hnui-timeline-item-primary .hnui-timeline-item-dot {
+  border-color: var(--hnui-brand-color);
+}
+
+.hnui-timeline-item-primary .hnui-timeline-item-dot-custom {
+  color: var(--hnui-brand-color);
+}
+
+/* 成功色 */
+.hnui-timeline-item-success .hnui-timeline-item-dot {
+  border-color: var(--hnui-success-color);
+}
+
+.hnui-timeline-item-success .hnui-timeline-item-dot-custom {
+  color: var(--hnui-success-color);
+}
+
+/* 警告色 */
+.hnui-timeline-item-warning .hnui-timeline-item-dot {
+  border-color: var(--hnui-warning-color);
+}
+
+.hnui-timeline-item-warning .hnui-timeline-item-dot-custom {
+  color: var(--hnui-warning-color);
+}
+
+/* 危险色 */
+.hnui-timeline-item-danger .hnui-timeline-item-dot {
+  border-color: var(--hnui-danger-color);
+}
+
+.hnui-timeline-item-danger .hnui-timeline-item-dot-custom {
+  color: var(--hnui-danger-color);
+}
+
+/* 信息色 */
+.hnui-timeline-item-info .hnui-timeline-item-dot {
+  border-color: var(--hnui-info-color);
+}
+
+.hnui-timeline-item-info .hnui-timeline-item-dot-custom {
+  color: var(--hnui-info-color);
+}
+
+/* ========== 水平时间轴 ========== */
+
+.hnui-timeline-horizontal {
+  display: flex;
+  padding: 0;
+}
+
+.hnui-timeline-horizontal .hnui-timeline-item {
+  flex: 1;
+  padding-left: 0;
+  padding-bottom: 0;
+  padding-top: 32px;
+  position: relative;
+}
+
+.hnui-timeline-horizontal .hnui-timeline-item::before {
+  left: 0;
+  right: 0;
+  top: 4px;
+  bottom: auto;
+  width: auto;
+  height: var(--hnui-timeline-line-width);
+}
+
+.hnui-timeline-horizontal .hnui-timeline-item:last-child::before {
+  display: none;
+}
+
+.hnui-timeline-horizontal .hnui-timeline-item-dot {
+  left: 0;
+  top: 0;
+}
+
+.hnui-timeline-horizontal .hnui-timeline-item-dot-custom {
+  left: -3px;
+  top: -3px;
+}
+
+.hnui-timeline-horizontal .hnui-timeline-item-content {
+  top: 0;
+}
+
+.hnui-timeline-horizontal .hnui-timeline-item-title {
+  margin-bottom: 2px;
+}
+
+/* ========== 交替对齐（水平） ========== */
+
+.hnui-timeline-horizontal-alternate {
+  margin-top: 88px;
+}
+
+.hnui-timeline-horizontal-alternate .hnui-timeline-item:nth-child(odd) {
+  padding-top: 0;
+  padding-bottom: 32px;
+}
+
+.hnui-timeline-horizontal-alternate .hnui-timeline-item:nth-child(odd) .hnui-timeline-item-content {
+  transform: translateY(calc(-100% - 22px));
+}
+
+.hnui-timeline-horizontal-alternate .hnui-timeline-item:nth-child(even) {
+  padding-top: 32px;
+  padding-bottom: 0;
+}
+
+/* ========== 倒序排列 ========== */
+
+.hnui-timeline-reverse {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.hnui-timeline-reverse .hnui-timeline-item:last-child {
+  padding-bottom: var(--hnui-timeline-spacing);
+}
+
+.hnui-timeline-reverse .hnui-timeline-item:last-child::before {
+  display: block;
+}
+
+.hnui-timeline-reverse .hnui-timeline-item:first-child {
+  padding-bottom: 0;
+}
+
+.hnui-timeline-reverse .hnui-timeline-item:first-child::before {
+  display: none;
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-timeline-item-dot {
+  background-color: var(--hnui-neutral-color-8);
+}
+
+.dark .hnui-timeline-item-dot-custom {
+  background-color: var(--hnui-neutral-color-8);
+}
+
+.dark .hnui-timeline-item::before {
+  background-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-timeline-item-title {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-timeline-item-time {
+  color: var(--hnui-neutral-color-4);
+}
+
+/* #endregion timeline-all */

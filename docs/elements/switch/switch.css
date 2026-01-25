@@ -1,0 +1,165 @@
+@import url("../vars.css");
+
+/* #region switch-all */
+
+/* 基础开关容器 */
+.hnui-switch {
+  /* 尺寸变量 */
+  --hnui-switch-width: 32px;
+  --hnui-switch-height: 20px;
+  --hnui-switch-handle-size: 16px;
+  --hnui-switch-handle-offset: 2px;
+
+  /* 颜色变量 */
+  --hnui-switch-bg-off: var(--hnui-neutral-color-6);
+  --hnui-switch-bg-on: var(--hnui-brand-color-normal);
+  --hnui-switch-handle-color: var(--hnui-color-white);
+
+  position: relative;
+  display: inline-block;
+  width: var(--hnui-switch-width);
+  height: var(--hnui-switch-height);
+  background-color: var(--hnui-switch-bg-off);
+  border-radius: calc(var(--hnui-switch-height) / 2);
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+  user-select: none;
+  box-sizing: border-box;
+}
+
+/* 开关圆钮 */
+.hnui-switch::after {
+  content: "";
+  position: absolute;
+  top: var(--hnui-switch-handle-offset);
+  left: var(--hnui-switch-handle-offset);
+  width: var(--hnui-switch-handle-size);
+  height: var(--hnui-switch-handle-size);
+  background-color: var(--hnui-switch-handle-color);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 4px 5px rgba(0, 0, 0, 0.08),
+    0 1px 10px rgba(0, 0, 0, 0.05);
+  transition: left 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+}
+
+/* 未选中状态（默认） */
+.hnui-switch.hnui-switch-off {
+  background-color: var(--hnui-switch-bg-off);
+}
+
+.hnui-switch.hnui-switch-off:hover {
+  background-color: var(--hnui-neutral-color-5);
+}
+
+/* 选中状态 */
+.hnui-switch.hnui-switch-on {
+  background-color: var(--hnui-switch-bg-on);
+}
+
+.hnui-switch.hnui-switch-on:hover {
+  background-color: var(--hnui-brand-color-hover);
+}
+
+.hnui-switch.hnui-switch-on::after {
+  left: calc(
+    var(--hnui-switch-width) - var(--hnui-switch-handle-size) -
+      var(--hnui-switch-handle-offset)
+  );
+}
+
+/* 小号开关 */
+.hnui-switch-sm {
+  --hnui-switch-width: 26px;
+  --hnui-switch-height: 16px;
+  --hnui-switch-handle-size: 12px;
+  --hnui-switch-handle-offset: 2px;
+}
+
+/* 大号开关 */
+.hnui-switch-lg {
+  --hnui-switch-width: 39px;
+  --hnui-switch-height: 24px;
+  --hnui-switch-handle-size: 18px;
+  --hnui-switch-handle-offset: 3px;
+}
+
+/* 加载状态 */
+.hnui-switch.hnui-switch-loading {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.hnui-switch.hnui-switch-loading.hnui-switch-off {
+  background-color: var(--hnui-neutral-color-6);
+}
+
+.hnui-switch.hnui-switch-loading.hnui-switch-on {
+  background-color: var(--hnui-brand-color6);
+}
+
+/* 加载图标容器 - 显示在圆钮中心 */
+.hnui-switch-loading-icon {
+  position: absolute;
+  top: var(--hnui-switch-handle-offset);
+  width: var(--hnui-switch-handle-size);
+  height: var(--hnui-switch-handle-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* 未选中时加载图标在左侧（与圆钮重叠） */
+.hnui-switch.hnui-switch-loading.hnui-switch-off .hnui-switch-loading-icon {
+  left: var(--hnui-switch-handle-offset);
+}
+
+/* 选中时加载图标在右侧（与圆钮重叠） */
+.hnui-switch.hnui-switch-loading.hnui-switch-on .hnui-switch-loading-icon {
+  left: calc(
+    var(--hnui-switch-width) - var(--hnui-switch-handle-size) -
+      var(--hnui-switch-handle-offset)
+  );
+}
+
+/* 加载图标样式 */
+.hnui-switch-loading-spinner {
+  width: 12px;
+  height: 12px;
+  display: block;
+  animation: hnui-switch-loading-rotate 0.8s linear infinite;
+}
+
+@keyframes hnui-switch-loading-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 禁用状态 */
+.hnui-switch.hnui-switch-disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.hnui-switch.hnui-switch-disabled:hover {
+  background-color: inherit;
+}
+
+.hnui-switch.hnui-switch-disabled.hnui-switch-off {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.hnui-switch.hnui-switch-disabled.hnui-switch-on {
+  background-color: var(--hnui-brand-color7);
+}
+
+.hnui-switch.hnui-switch-disabled::after {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* #endregion switch-all */

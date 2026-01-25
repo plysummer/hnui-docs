@@ -1,0 +1,102 @@
+@import url("../vars.css");
+
+/* #region loading-all */
+
+/* ============================================
+   加载动画
+   ============================================ */
+@keyframes hnui-loading-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   加载容器
+   ============================================ */
+.hnui-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hnui-brand-color);
+  font-size: 14px;
+  font-family: var(--hnui-font-family);
+}
+
+/* ============================================
+   加载图标
+   ============================================ */
+.hnui-loading-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--hnui-brand-color);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: hnui-loading-rotate 0.8s linear infinite;
+}
+
+/* ============================================
+   加载文字
+   ============================================ */
+.hnui-loading-text {
+  color: var(--hnui-brand-color);
+  line-height: 1;
+}
+
+/* ============================================
+   加载尺寸
+   ============================================ */
+/* 小尺寸 */
+.hnui-loading-small {
+  font-size: 12px;
+}
+
+.hnui-loading-small .hnui-loading-icon {
+  width: 14px;
+  height: 14px;
+  border-width: 2px;
+}
+
+/* 中尺寸（默认） */
+.hnui-loading-medium {
+  font-size: 14px;
+}
+
+.hnui-loading-medium .hnui-loading-icon {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+/* 大尺寸 */
+.hnui-loading-large {
+  font-size: 16px;
+}
+
+.hnui-loading-large .hnui-loading-icon {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+/* ============================================
+   暗色模式适配
+   ============================================ */
+.dark .hnui-loading {
+  color: var(--hnui-brand-color);
+}
+
+.dark .hnui-loading-icon {
+  border-color: var(--hnui-brand-color);
+  border-top-color: transparent;
+}
+
+.dark .hnui-loading-text {
+  color: var(--hnui-brand-color);
+}
+
+/* #endregion loading-all */

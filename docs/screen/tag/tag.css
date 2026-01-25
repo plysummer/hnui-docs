@@ -1,0 +1,133 @@
+@import '../vars.css';
+
+/* #region tag-all */
+/* 按钮/标签基础样式 */
+.hn-button {
+  display: inline-block;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  user-select: none;
+  text-align: center;
+}
+
+/* 主按钮 */
+.hn-button--primary {
+  background: linear-gradient(180deg, #0F1F51 0%, #004891 100%);
+  border: 1px solid;
+  border-image: linear-gradient(142deg, #62CEFF 34%, #A8D5FF 77%) 1;
+  border-radius: 2px;
+  color: var(--hn-color-text-white);
+  box-shadow: inset 0px -4px 6px 0px #2EAFFF;
+}
+
+.hn-button--primary:hover {
+  background: var(--hn-brand-level-1);
+  border-color: var(--hn-brand-level-1);
+  box-shadow: 0 0 12px rgba(67, 159, 255, 0.7);
+}
+
+.hn-button--primary.is-plain {
+  background: #0D255A;
+  box-sizing: border-box;
+  border: 1px solid #3B5DA8;
+  color: rgba(255, 255, 255, 0.85);
+  box-shadow: none;
+}
+
+.hn-button--primary.is-plain:hover {
+  background: rgba(67, 159, 255, 0.1);
+  border-color: var(--hn-brand-level-1);
+  color: var(--hn-brand-level-1);
+}
+
+/* 次按钮 */
+.hn-button--secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #34547F;
+  color: #B5CAE6;
+}
+
+.hn-button--secondary:hover {
+  border-color: var(--hn-color-primary);
+  color: var(--hn-color-primary);
+}
+
+.hn-button--secondary.is-active {
+  border: 1px solid #79C2FF;
+  background: #1D3350;
+  color: #B3D4FF;
+}
+
+/* 文字按钮 */
+.hn-button--text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--hn-color-primary);
+  padding: 0 8px;
+}
+
+.hn-button--text:hover {
+  color: var(--hn-brand-level-1);
+}
+
+/* 尺寸变体 */
+.hn-button--small {
+  height: 24px;
+  font-size: 12px;
+}
+
+.hn-button--medium {
+  height: 28px;
+  font-size: 14px;
+}
+
+.hn-button--large {
+  height: 32px;
+  font-size: 14px;
+}
+
+/* 标签页 */
+.hn-tabs {
+  display: flex;
+  gap: 0;
+}
+
+.hn-tab-item {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: var(--hn-text-level-3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.hn-tab-item:hover {
+  color: var(--hn-color-primary);
+}
+
+.hn-tab-item.is-active {
+  color: var(--hn-color-text-white);
+  background: linear-gradient(180deg, rgba(18, 34, 53, 0) 0%, #2F74CE 100%);
+  box-sizing: border-box;
+  border-width: 0px 0px 2px 0px;
+  border-style: solid;
+  border-color: #6DB4FF;
+}
+
+.hn-tab-item.is-disabled {
+  color: var(--hn-text-level-5);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.hn-tab-item.is-disabled:hover {
+  color: var(--hn-text-level-5);
+}
+/* #endregion tag-all */

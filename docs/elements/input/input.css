@@ -1,0 +1,193 @@
+@import url("../vars.css");
+
+/* #region input-all */
+
+input.hnui-input {
+  margin: 0;
+  list-style: none;
+  position: relative;
+  height: 32px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 3px;
+  border-color: var(--hnui-border-color);
+  padding: 0 10px;
+  background-color: transparent;
+  outline: none;
+  color: var(--hnui-text-color);
+  box-sizing: border-box;
+  transition: border cubic-bezier(0.38, 0, 0.24, 1) 0.2s, box-shadow cubic-bezier(0.38, 0, 0.24, 1) 0.2s;
+  max-width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  word-wrap: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.hnui-input:not(input) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+  height: 32px;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 3px;
+  border-color: var(--hnui-border-color);
+  padding: 0 10px;
+  background-color: transparent;
+  outline: none;
+  color: var(--hnui-text-color);
+  width: 100%;
+  box-sizing: border-box;
+  transition: border cubic-bezier(0.38, 0, 0.24, 1) 0.2s, box-shadow cubic-bezier(0.38, 0, 0.24, 1) 0.2s, background-color cubic-bezier(0.38, 0, 0.24, 1) 0.2s;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hnui-input-tip {
+  line-height: 1;
+  font-size: 12px;
+  color: var(--hnui-neutral-color-4);
+}
+
+.hnui-input.hnui-input-sm:not(input) {
+  height: 24px;
+  font-size: 13px;
+}
+
+.hnui-input.hnui-input-lg:not(input) {
+  height: 38px;
+  font-size: 16px;
+}
+
+.hnui-input input:placeholder-shown {
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.hnui-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--hnui-text-color);
+  font: inherit;
+  background-color: transparent;
+  box-sizing: border-box;
+  white-space: nowrap;
+  word-wrap: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hnui-textarea {
+  color: var(--hnui-text-color);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  position: relative;
+  width: 100%;
+}
+
+textarea.hnui-textarea,
+.hnui-textarea:not(textarea) {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  padding: 4px 10px;
+  background-color: transparent;
+  color: var(--hnui-text-color);
+  resize: vertical;
+  outline: none;
+  transition: all cubic-bezier(0.38, 0, 0.24, 1) 0.2s, height 0s;
+  box-sizing: border-box;
+}
+.hnui-textarea:not(textarea) {
+  padding: 0;
+}
+textarea.hnui-textarea.hnui-textarea {
+  width: auto;
+}
+
+.hnui-textarea textarea {
+  padding: 4px 10px;
+  width: 100%;
+  min-height: 56px;
+  background: transparent;
+}
+
+.hnui-input:not(input):hover,
+.hnui-textarea:not(textarea):hover,
+.hnui-textarea.hover,
+.hnui-textarea:hover,
+.hnui-input.hover,
+.hnui-input:hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-input:not(input):disabled,
+.hnui-textarea:not(textarea):disabled,
+.hnui-input input:disabled,
+.hnui-textarea textarea:disabled,
+.hnui-textarea.disabled,
+.hnui-textarea:disabled,
+.hnui-input.disabled,
+.hnui-input:disabled {
+  background: var(--hnui-disabled-bg-color);
+  pointer-events: none;
+}
+
+.hnui-input.hnui-is_focused,
+.hnui-textarea.hnui-is_focused,
+.hnui-input:has(input:focus),
+.hnui-textarea:has(textarea:focus),
+.hnui-textarea.focus,
+.hnui-textarea:focus,
+.hnui-input.focus,
+.hnui-input:focus {
+  z-index: 1;
+  border-color: var(--hnui-brand-color-normal);
+  box-shadow: 0px 0px 0px 2px var(--hnui-brand-color8);
+}
+
+.hnui-input.hnui-input-prefix.hnui-is_focused .hnui-input-prefix-icon,
+.hnui-input.hnui-input-prefix.focus .hnui-input-prefix-icon {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-input .hnui-input-prefix > .hnui-icon,
+.hnui-input .hnui-input-suffix > .hnui-icon {
+  font-size: inherit;
+}
+
+.hnui-input.hnui-input-suffix .hnui-input-suffix-icon:not(:empty) {
+  margin-left: 8px;
+}
+
+.hnui-input.hnui-input-prefix .hnui-input-prefix-icon:not(:empty) {
+  margin-right: 8px;
+}
+.hnui-input.hnui-input-suffix > .hnui-input-icon.hnui-input-suffix-icon,
+.hnui-input.hnui-input-prefix > .hnui-input-icon.hnui-input-prefix-icon {
+  font-size: 16px;
+}
+.hnui-input.hnui-input-suffix > .hnui-input-icon,
+.hnui-input.hnui-input-prefix > .hnui-input-icon {
+  z-index: 2;
+  height: 100%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--hnui-neutral-color-4);
+}
+
+/* #endregion input-all */

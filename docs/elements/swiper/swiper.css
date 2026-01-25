@@ -1,0 +1,175 @@
+@import url("../vars.css");
+
+/* #region swiper-all */
+
+/* === 基础轮播容器 === */
+.hnui-swiper {
+  --hnui-swiper-height: 400px;
+  --hnui-swiper-bg: #3c3c3c;
+  --hnui-swiper-arrow-bg: transparent;
+  --hnui-swiper-arrow-hover-bg: transparent;
+  --hnui-swiper-arrow-color: #ffffff;
+  --hnui-swiper-pagination-bg: rgba(255, 255, 255, 0.3);
+  --hnui-swiper-pagination-active-bg: #ffffff;
+
+  position: relative;
+  width: 100%;
+  height: var(--hnui-swiper-height);
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* === 轮播包装器 === */
+.hnui-swiper-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  transition: transform 0.3s ease;
+}
+
+/* === 轮播项 === */
+.hnui-swiper-slide {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hnui-swiper-bg);
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+/* === 切换箭头 === */
+.hnui-swiper-button-prev,
+.hnui-swiper-button-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hnui-swiper-arrow-bg);
+  border: none;
+  border-radius: 50%;
+  color: var(--hnui-swiper-arrow-color);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.3s;
+  z-index: 10;
+  user-select: none;
+}
+
+.hnui-swiper-button-prev:hover,
+.hnui-swiper-button-next:hover {
+  background: var(--hnui-swiper-arrow-hover-bg);
+}
+
+.hnui-swiper-button-prev {
+  left: 16px;
+}
+
+.hnui-swiper-button-next {
+  right: 16px;
+}
+
+.hnui-swiper-button-prev::before {
+  content: "‹";
+}
+
+.hnui-swiper-button-next::before {
+  content: "›";
+}
+
+/* === 分页器（条状指示器） === */
+.hnui-swiper-pagination {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.hnui-swiper-pagination-bullet {
+  width: 32px;
+  height: 4px;
+  background: var(--hnui-swiper-pagination-bg);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.hnui-swiper-pagination-bullet-active {
+  background: var(--hnui-swiper-pagination-active-bg);
+}
+
+/* === 卡片式轮播 === */
+.hnui-swiper-cards {
+  --hnui-swiper-pagination-bg: rgba(0, 0, 0, 0.2);
+  --hnui-swiper-pagination-active-bg: rgba(0, 0, 0, 0.6);
+  --hnui-swiper-arrow-color: #666666;
+
+  perspective: 1200px;
+}
+
+.hnui-swiper-cards .hnui-swiper-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hnui-swiper-cards .hnui-swiper-slide {
+  position: absolute;
+  width: 30%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 8px;
+}
+
+/* 卡片位置 - 左侧 */
+.hnui-swiper-cards .hnui-swiper-slide-prev {
+  left: 2%;
+  transform: translateX(0) scale(0.85);
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* 卡片位置 - 当前激活 */
+.hnui-swiper-cards .hnui-swiper-slide-active {
+  left: 50%;
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  z-index: 2;
+}
+
+/* 卡片位置 - 右侧 */
+.hnui-swiper-cards .hnui-swiper-slide-next {
+  right: 2%;
+  left: auto;
+  transform: translateX(0) scale(0.85);
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* 隐藏其他卡片 */
+.hnui-swiper-cards .hnui-swiper-slide:not(.hnui-swiper-slide-prev):not(.hnui-swiper-slide-active):not(.hnui-swiper-slide-next) {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-swiper {
+  --hnui-swiper-bg: #2c2c2c;
+  --hnui-swiper-arrow-bg: transparent;
+  --hnui-swiper-arrow-hover-bg: transparent;
+  --hnui-swiper-pagination-bg: rgba(255, 255, 255, 0.2);
+}
+
+/* #endregion swiper-all */

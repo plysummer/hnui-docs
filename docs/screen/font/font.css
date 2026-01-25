@@ -1,0 +1,120 @@
+@import '../vars.css';
+
+/* #region font-all */
+/* 字体规范展示容器 */
+.font-showcase {
+  /* 透明背景，无边框 */
+  background: transparent !important;
+}
+
+/* 字体表格 */
+.font-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent !important;
+}
+
+.font-table th,
+.font-table td {
+  padding: 16px 24px;
+  text-align: left;
+  border: none !important;
+  background: transparent !important;
+  color: var(--hn-color-text-white);
+}
+
+.font-table tr {
+  background: transparent !important;
+}
+
+.font-table tr:hover {
+  background: transparent !important;
+}
+
+.font-table th {
+  font-family: var(--hn-font-family-cn);
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+  padding-bottom: 24px;
+}
+
+.font-table td {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.font-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 字体预览单元格 */
+.font-preview {
+  min-width: 200px;
+}
+
+/* 中文字体样式 */
+.font-h1 {
+  font-family: var(--hn-font-family-title);
+  font-size: var(--hn-font-size-h1);
+  font-weight: var(--hn-font-weight-regular);
+  color: var(--hn-color-text-white);
+}
+
+.font-h2 {
+  font-family: var(--hn-font-family-cn);
+  font-size: var(--hn-font-size-h2);
+  font-weight: var(--hn-font-weight-bold);
+  color: var(--hn-color-text-white);
+}
+
+.font-h3 {
+  font-family: var(--hn-font-family-cn);
+  font-size: var(--hn-font-size-h3);
+  font-weight: var(--hn-font-weight-bold);
+  color: var(--hn-color-text-white);
+}
+
+.font-body {
+  font-family: var(--hn-font-family-cn);
+  font-size: var(--hn-font-size-body);
+  font-weight: var(--hn-font-weight-medium);
+  color: var(--hn-color-text-white);
+}
+
+.font-caption {
+  font-family: var(--hn-font-family-cn);
+  font-size: var(--hn-font-size-caption);
+  font-weight: var(--hn-font-weight-regular);
+  color: var(--hn-color-text-gray);
+}
+
+/* 数值/英文字体样式 */
+.font-num-lg {
+  font-family: var(--hn-font-family-num);
+  font-size: var(--hn-font-size-num-lg);
+  font-weight: var(--hn-font-weight-bold);
+  color: var(--hn-color-text-white);
+}
+
+.font-num-md {
+  font-family: var(--hn-font-family-num);
+  font-size: var(--hn-font-size-num-md);
+  font-weight: var(--hn-font-weight-bold);
+  color: var(--hn-color-text-white);
+}
+
+.font-num-sm {
+  font-family: var(--hn-font-family-num);
+  font-size: var(--hn-font-size-num-sm);
+  font-weight: var(--hn-font-weight-bold);
+  color: var(--hn-color-text-white);
+}
+
+.font-num-xs {
+  font-family: var(--hn-font-family-num);
+  font-size: var(--hn-font-size-num-xs);
+  font-weight: var(--hn-font-weight-bold);
+  color: var(--hn-color-text-white);
+}
+/* #endregion font-all */

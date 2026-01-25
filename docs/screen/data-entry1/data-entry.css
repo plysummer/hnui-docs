@@ -1,0 +1,101 @@
+@import '../vars.css';
+
+/* #region data-entry-all */
+/* 表单控件基础样式 */
+.hn-input,
+.hn-select,
+.hn-date-picker,
+.hn-time-picker {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid rgba(67, 159, 255, 0.3);
+  border-radius: 2px;
+  color: var(--hn-color-text-white);
+  font-size: 14px;
+  line-height: 30px;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.hn-input::placeholder,
+.hn-select::placeholder,
+.hn-date-picker::placeholder,
+.hn-time-picker::placeholder {
+  color: var(--hn-text-level-4);
+}
+
+.hn-input:hover,
+.hn-select:hover,
+.hn-date-picker:hover,
+.hn-time-picker:hover {
+  border-color: var(--hn-color-primary);
+}
+
+.hn-input:focus,
+.hn-select:focus,
+.hn-date-picker:focus,
+.hn-time-picker:focus {
+  border-color: var(--hn-color-primary);
+  box-shadow: 0 0 8px rgba(67, 159, 255, 0.3);
+}
+
+/* 选择器特殊样式 */
+.hn-select {
+  appearance: none;
+  cursor: pointer;
+  /* padding-right: 32px; */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23A3C0E5' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+/* 日期和时间选择器 */
+.hn-date-picker,
+.hn-time-picker {
+  cursor: pointer;
+  /* padding-right: 32px; */
+  position: relative;
+}
+
+.hn-date-picker::after,
+.hn-time-picker::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+/* .hn-date-picker::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='%23A3C0E5'%3E%3Cpath d='M14 2h-1V1a1 1 0 0 0-2 0v1H5V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM2 14V6h12v8H2z'/%3E%3C/svg%3E");
+} */
+
+/* .hn-time-picker::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='%23A3C0E5'%3E%3Cpath d='M8 0a8 8 0 1 0 8 8 8 8 0 0 0-8-8zm0 14a6 6 0 1 1 6-6 6 6 0 0 1-6 6z'/%3E%3Cpath d='M9 4H7v5h5V7H9V4z'/%3E%3C/svg%3E");
+} */
+
+/* 表单项容器 */
+.hn-form-item {
+  margin-bottom: 16px;
+}
+
+.hn-form-label {
+  display: block;
+  color: var(--hn-text-level-2);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+/* 选项样式 */
+.hn-select option {
+  background: var(--hn-bg-center);
+  color: var(--hn-color-text-white);
+  padding: 8px;
+}
+/* #endregion data-entry-all */

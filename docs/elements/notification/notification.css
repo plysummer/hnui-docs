@@ -1,0 +1,162 @@
+@import url("../vars.css");
+
+/* #region notification-all */
+@import "../button/button.css";
+/* === Notification 基础样式 === */
+.hnui-notification {
+  --hnui-notification-width: 400px;
+  --hnui-notification-padding: 20px;
+  --hnui-notification-border-radius: 6px;
+  --hnui-notification-icon-size: 32px;
+  --hnui-notification-gap: 12px;
+
+  position: relative;
+  width: var(--hnui-notification-width);
+  padding: var(--hnui-notification-padding);
+  background: var(--hnui-color-white);
+  border-radius: var(--hnui-notification-border-radius);
+  box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.08),
+              0px 3px 6px -4px rgba(0, 0, 0, 0.12),
+              0px 9px 28px 8px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
+/* === 带图标的通知容器 === */
+.hnui-notification-with-icon {
+  display: flex;
+  gap: var(--hnui-notification-gap);
+}
+
+/* === 图标容器 === */
+.hnui-notification-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--hnui-notification-icon-size);
+  height: var(--hnui-notification-icon-size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: var(--hnui-notification-icon-size);
+  color: #fff;
+}
+
+/* === 内容区域 === */
+.hnui-notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* === 标题 === */
+.hnui-notification-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--hnui-text-color);
+  margin: 0 0 8px 0;
+  margin-top: 0 !important;
+}
+
+/* === 描述 === */
+.hnui-notification-description {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--hnui-neutral-color-4);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+/* === 关闭按钮 === */
+.hnui-notification-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  color: var(--hnui-neutral-color-4);
+  transition: color 0.2s;
+}
+
+.hnui-notification-close:hover {
+  color: var(--hnui-text-color);
+}
+
+.hnui-notification-close .hnui-icon {
+  font-size: 16px;
+}
+
+/* === 操作按钮区域 === */
+.hnui-notification-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+.hnui-notification-with-icon .hnui-notification-actions {
+  margin-left: calc(var(--hnui-notification-icon-size) + var(--hnui-notification-gap));
+}
+
+/* === 类型变体 === */
+
+/* Info - 信息 */
+.hnui-notification-info .hnui-notification-icon {
+  color: var(--hnui-brand-color-normal);
+}
+
+/* Success - 成功 */
+.hnui-notification-success .hnui-notification-icon {
+  color: var(--hnui-success-color);
+}
+
+/* Warning - 警告 */
+.hnui-notification-warning .hnui-notification-icon {
+  color: var(--hnui-warning-color);
+}
+
+/* Error/Danger - 错误 */
+.hnui-notification-error .hnui-notification-icon,
+.hnui-notification-danger .hnui-notification-icon {
+  color: var(--hnui-danger-color);
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-notification {
+  background: var(--hnui-neutral-color-8);
+  box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.18),
+              0px 3px 6px -4px rgba(0, 0, 0, 0.22),
+              0px 9px 28px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dark .hnui-notification-title {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-notification-description {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-notification-close {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-notification-close:hover {
+  color: var(--hnui-neutral-color-2);
+}
+
+/* === 并列布局 === */
+.hnui-notification-parallel {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* #endregion notification-all */

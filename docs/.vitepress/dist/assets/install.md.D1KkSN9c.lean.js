@@ -1,0 +1,1 @@
+import{_ as t,c as e,o as a}from"./chunks/framework.BS9AG92T.js";const _=JSON.parse('{"title":"","description":"","frontmatter":{"outline":"deep"},"headers":[],"relativePath":"install.md","filePath":"install.md"}'),n={name:"install.md"};function s(o,r,l,c,i,p){return a(),e("div")}const m=t(n,[["render",s]]);export{_ as __pageData,m as default};

@@ -1,0 +1,198 @@
+@import url("../vars.css");
+
+/* #region drawer-all */
+
+/* ==================== 抽屉遮罩层 ==================== */
+
+/* 遮罩层容器 */
+.hnui-drawer-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+/* ==================== 抽屉容器 ==================== */
+
+/* 抽屉包装器 */
+.hnui-drawer-wrapper {
+  position: fixed;
+  z-index: 1000;
+}
+
+/* 抽屉面板 */
+.hnui-drawer {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--hnui-color-white);
+  border: 1px solid var(--hnui-border-color);
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08),
+              0 3px 6px -4px rgba(0, 0, 0, 0.12),
+              0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ==================== 右侧抽屉 ==================== */
+
+.hnui-drawer-wrapper-right {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 378px;
+}
+
+.hnui-drawer-right {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== 左侧抽屉 ==================== */
+
+.hnui-drawer-wrapper-left {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 378px;
+}
+
+.hnui-drawer-left {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== 上方抽屉 ==================== */
+
+.hnui-drawer-wrapper-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 378px;
+}
+
+.hnui-drawer-top {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== 下方抽屉 ==================== */
+
+.hnui-drawer-wrapper-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 378px;
+}
+
+.hnui-drawer-bottom {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== 抽屉头部 ==================== */
+
+.hnui-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--hnui-border-color);
+  flex-shrink: 0;
+}
+
+.hnui-drawer-title {
+  margin-top: 0 !important;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--hnui-text-color);
+  line-height: 24px;
+}
+
+.hnui-drawer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--hnui-neutral-color-4);
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.hnui-drawer-close:hover {
+  color: var(--hnui-text-color);
+}
+
+/* ==================== 抽屉内容 ==================== */
+
+.hnui-drawer-body {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* ==================== 抽屉底部 ==================== */
+
+.hnui-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--hnui-border-color);
+  flex-shrink: 0;
+}
+
+/* 底部按钮（使用现有 button 样式）*/
+.hnui-drawer-footer .hnui-btn {
+  min-width: 64px;
+}
+
+/* ==================== 演示容器 ==================== */
+
+/* 演示容器 - 用于在文档中显示抽屉效果 */
+.hnui-drawer-demo-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background-color: var(--hnui-neutral-color-7);
+  overflow: hidden;
+}
+
+/* 演示中的遮罩层 */
+.hnui-drawer-demo-container .hnui-drawer-mask {
+  position: absolute;
+}
+
+/* 演示中的抽屉包装器 */
+.hnui-drawer-demo-container .hnui-drawer-wrapper {
+  position: absolute;
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-drawer {
+  background-color: var(--hnui-color-white);
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.3),
+              0 3px 6px -4px rgba(0, 0, 0, 0.4),
+              0 9px 28px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dark .hnui-drawer-header,
+.dark .hnui-drawer-footer {
+  border-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-drawer-close:hover {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-drawer-demo-container {
+  background-color: var(--hnui-neutral-color-8);
+}
+
+/* #endregion drawer-all */

@@ -1,0 +1,247 @@
+@import url("../vars.css");
+
+.docs-demo-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* #region tabs-all */
+
+/* === Tabs 容器样式 === */
+.hnui-tabs-container {
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 6px;
+  background-color: var(--hnui-bg-color);
+  box-shadow: 0px 6px 16px 6px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.hnui-tabs-container-vertical {
+  display: flex;
+  min-width: 400px;
+}
+
+/* === Tabs 基础样式 === */
+.hnui-tabs {
+  --hnui-tabs-item-padding-x: 16px;
+  --hnui-tabs-item-padding-y: 12px;
+  --hnui-tabs-item-font-size: 14px;
+  --hnui-tabs-item-line-height: 22px;
+  --hnui-tabs-bar-height: 2px;
+  --hnui-tabs-gap: 0;
+
+  display: flex;
+  position: relative;
+}
+
+/* === 水平选项卡（默认） === */
+.hnui-tabs-horizontal {
+  flex-direction: row;
+  border-bottom: 1px solid var(--hnui-border-color);
+}
+
+/* === 垂直选项卡 === */
+.hnui-tabs-vertical {
+  flex-direction: column;
+  border-right: 1px solid var(--hnui-border-color);
+}
+
+/* === 选项卡导航列表 === */
+.hnui-tabs-nav {
+  display: flex;
+  gap: var(--hnui-tabs-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hnui-tabs-horizontal .hnui-tabs-nav {
+  flex-direction: row;
+}
+
+.hnui-tabs-vertical .hnui-tabs-nav {
+  flex-direction: column;
+}
+
+/* === 选项卡项 === */
+.hnui-tabs-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--hnui-tabs-item-padding-y) var(--hnui-tabs-item-padding-x);
+  font-size: var(--hnui-tabs-item-font-size);
+  line-height: var(--hnui-tabs-item-line-height);
+  color: var(--hnui-text-color);
+  cursor: pointer;
+  transition: color 0.2s;
+  user-select: none;
+  white-space: nowrap;
+  margin-top: 0;
+}
+
+.hnui-tabs-item:hover {
+  color: var(--hnui-brand-color-hover);
+}
+
+/* === 选中状态 === */
+.hnui-tabs-item-active {
+  color: var(--hnui-brand-color-normal);
+}
+
+/* === 禁用状态 === */
+.hnui-tabs-item-disabled {
+  color: var(--hnui-disabled-color);
+  cursor: not-allowed;
+}
+
+.hnui-tabs-item-disabled:hover {
+  color: var(--hnui-disabled-color);
+}
+
+/* === 选中指示条（水平） === */
+.hnui-tabs-horizontal .hnui-tabs-item-active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: var(--hnui-tabs-item-padding-x);
+  right: var(--hnui-tabs-item-padding-x);
+  height: var(--hnui-tabs-bar-height);
+  background-color: var(--hnui-brand-color-normal);
+  transition: all 0.3s;
+}
+
+/* === 选中指示条（垂直） === */
+.hnui-tabs-vertical .hnui-tabs-item-active::after {
+  content: "";
+  position: absolute;
+  top: var(--hnui-tabs-item-padding-y);
+  bottom: var(--hnui-tabs-item-padding-y);
+  right: -1px;
+  width: var(--hnui-tabs-bar-height);
+  background-color: var(--hnui-brand-color-normal);
+  transition: all 0.3s;
+}
+
+/* === 图标 === */
+.hnui-tabs-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* === 关闭按钮 === */
+.hnui-tabs-item-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  color: var(--hnui-neutral-color-4);
+  transition: color 0.2s;
+}
+
+.hnui-tabs-item-close:hover {
+  color: var(--hnui-text-color);
+}
+
+.hnui-tabs-item-disabled .hnui-tabs-item-close {
+  color: var(--hnui-disabled-color);
+}
+
+.hnui-tabs-item-disabled .hnui-tabs-item-close:hover {
+  color: var(--hnui-disabled-color);
+}
+
+/* === 添加按钮 === */
+.hnui-tabs-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--hnui-tabs-item-padding-y) var(--hnui-tabs-item-padding-x);
+  font-size: 16px;
+  color: var(--hnui-neutral-color-4);
+  cursor: pointer;
+  transition: color 0.2s;
+  margin-top: 0;
+}
+
+.hnui-tabs-add:hover {
+  color: var(--hnui-brand-color-hover);
+}
+
+/* === 大尺寸 === */
+.hnui-tabs-lg {
+  --hnui-tabs-item-padding-x: 20px;
+  --hnui-tabs-item-padding-y: 14px;
+  --hnui-tabs-item-font-size: 16px;
+  --hnui-tabs-item-line-height: 24px;
+}
+
+/* === 内容区域 === */
+.hnui-tabs-content {
+  padding: 16px;
+  background-color: var(--hnui-bg-color);
+  min-height: 120px;
+}
+
+.hnui-tabs-container-vertical .hnui-tabs-content {
+  flex: 1;
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-tabs-container {
+  border-color: var(--hnui-neutral-color-6);
+  background-color: var(--hnui-bg-color);
+}
+
+.dark .hnui-tabs-horizontal {
+  border-bottom-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-tabs-vertical {
+  border-right-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-tabs-item {
+  color: var(--hnui-neutral-color-3);
+}
+
+.dark .hnui-tabs-item:hover {
+  color: var(--hnui-brand-color-hover);
+}
+
+.dark .hnui-tabs-item-active {
+  color: var(--hnui-brand-color-normal);
+}
+
+.dark .hnui-tabs-item-disabled {
+  color: var(--hnui-disabled-color);
+}
+
+.dark .hnui-tabs-item-close {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-tabs-item-close:hover {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-tabs-add {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-tabs-add:hover {
+  color: var(--hnui-brand-color-hover);
+}
+
+.dark .hnui-tabs-content {
+  background-color: var(--hnui-bg-color);
+}
+
+/* #endregion tabs-all */

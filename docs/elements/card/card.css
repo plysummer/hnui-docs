@@ -1,0 +1,251 @@
+@import url("../vars.css");
+
+/* #region card-all */
+
+/* === 基础卡片容器 === */
+.hnui-card {
+  --hnui-card-bg: #ffffff;
+  --hnui-card-border-color: var(--hnui-border-color);
+  --hnui-card-border-radius: 6px;
+  --hnui-card-padding: 24px;
+  --hnui-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+  background: var(--hnui-card-bg);
+  border: 1px solid var(--hnui-card-border-color);
+  border-radius: var(--hnui-card-border-radius);
+  box-shadow: var(--hnui-card-shadow);
+  transition: all 0.3s;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+.hnui-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+.hnui-card-hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* === 卡片头部 === */
+.hnui-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--hnui-card-padding);
+  min-height: 56px;
+}
+
+.hnui-card-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.hnui-card-header-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.hnui-card-header-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hnui-card-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hnui-card-header-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--hnui-text-color);
+  line-height: 24px;
+}
+
+.hnui-card-header-subtitle {
+  font-size: 14px;
+  color: var(--hnui-neutral-color-4);
+  line-height: 22px;
+}
+
+.hnui-card-header-extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hnui-card-header-action {
+  color: var(--hnui-brand-color-normal);
+  font-size: 14px;
+  line-height: 22px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.hnui-card-header-action:hover {
+  color: var(--hnui-brand-color-hover);
+}
+
+.hnui-card-header-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: var(--hnui-neutral-color-4);
+  transition: color 0.3s;
+}
+
+.hnui-card-header-more:hover {
+  color: var(--hnui-text-color);
+}
+
+.hnui-card-header-more::before {
+  content: "⋮";
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* === 头部分割线样式 === */
+.hnui-card-header-divider {
+  border-bottom: 1px solid var(--hnui-border-color);
+}
+
+/* === 卡片主体 === */
+.hnui-card-body {
+  padding: var(--hnui-card-padding);
+}
+
+/* 当有 header 时，调整 body 的 padding */
+.hnui-card-header + .hnui-card-body {
+  padding-top: 0;
+}
+
+/* 当 header 有分割线时，恢复 body 的 padding-top */
+.hnui-card-header-divider + .hnui-card-body {
+  padding-top: var(--hnui-card-padding);
+}
+
+.hnui-card-body-text {
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  line-height: 22px;
+  margin: 0 0 8px 0;
+}
+
+/* === 卡片封面 === */
+.hnui-card-cover {
+  width: calc(100% + 48px);
+  margin: 0 -24px;
+  height: 200px;
+  background: var(--hnui-brand-color9);
+  overflow: hidden;
+}
+
+.hnui-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 当封面在顶部时（header 后面） */
+.hnui-card-header + .hnui-card-cover {
+  margin-top: 0;
+}
+
+/* 当 cover 后面有 body 时 */
+.hnui-card-cover + .hnui-card-body {
+  padding-top: var(--hnui-card-padding);
+}
+
+/* === 卡片底部 === */
+.hnui-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--hnui-card-padding);
+  border-top: 1px solid var(--hnui-border-color);
+}
+
+.hnui-card-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.hnui-card-footer-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hnui-neutral-color-4);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.hnui-card-footer-action:hover {
+  color: var(--hnui-text-color);
+}
+
+.hnui-card-footer-action i {
+  font-size: 16px;
+}
+
+.hnui-card-footer-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: var(--hnui-neutral-color-4);
+  transition: color 0.3s;
+}
+
+.hnui-card-footer-more:hover {
+  color: var(--hnui-text-color);
+}
+
+.hnui-card-footer-more::before {
+  content: "⋮";
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* === 极简卡片 === */
+.hnui-card-simple {
+  box-shadow: none;
+}
+
+.hnui-card-simple:hover {
+  box-shadow: none;
+}
+
+/* 无边框卡片 */
+.hnui-card-borderless {
+  border: none;
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-card {
+  --hnui-card-bg: var(--hnui-neutral-color-8);
+  --hnui-card-border-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-card-cover {
+  background: var(--hnui-neutral-color-7);
+}
+
+.dark .hnui-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* #endregion card-all */

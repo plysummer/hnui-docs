@@ -1,0 +1,222 @@
+@import url("../vars.css");
+
+/* #region breadcrumb-all */
+
+/* === 面包屑容器 === */
+.hnui-breadcrumb {
+  --hnui-breadcrumb-font-size: 14px;
+  --hnui-breadcrumb-line-height: 22px;
+  --hnui-breadcrumb-separator-margin: 0 8px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: var(--hnui-breadcrumb-font-size);
+  line-height: var(--hnui-breadcrumb-line-height);
+  color: var(--hnui-text-color);
+}
+
+/* === 面包屑项 === */
+.hnui-breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* === 面包屑链接 === */
+.hnui-breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hnui-neutral-color-4);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.hnui-breadcrumb-link:hover {
+  color: var(--hnui-brand-color-normal);
+}
+
+/* 带图标的链接 */
+.hnui-breadcrumb-link .hnui-icon {
+  margin-right: 4px;
+  font-size: 14px;
+  color: currentColor;
+}
+
+/* === 当前页（最后一项）=== */
+.hnui-breadcrumb-item-current .hnui-breadcrumb-link {
+  color: var(--hnui-text-color);
+  font-weight: 600;
+  cursor: text;
+  pointer-events: none;
+}
+
+/* === 禁用状态 === */
+.hnui-breadcrumb-link.hnui-breadcrumb-link-disabled {
+  color: var(--hnui-disabled-color);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* === 分隔符 === */
+.hnui-breadcrumb-separator {
+  margin: var(--hnui-breadcrumb-separator-margin);
+  color: var(--hnui-neutral-color-5);
+  user-select: none;
+}
+
+.hnui-breadcrumb-separator .hnui-icon {
+  font-size: 12px;
+  color: currentColor;
+}
+
+/* === 带下拉菜单的面包屑项 === */
+.hnui-breadcrumb-item-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hnui-breadcrumb-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hnui-neutral-color-4);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.hnui-breadcrumb-dropdown-trigger:hover {
+  color: var(--hnui-brand-color-normal);
+}
+.hnui-breadcrumb-item-hover {
+  color: var(--hnui-brand-color-normal);
+}
+.hnui-breadcrumb-item-hover .hnui-breadcrumb-link {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-breadcrumb-dropdown-trigger .hnui-icon {
+  margin-left: 4px;
+  font-size: 12px;
+  color: currentColor;
+  transition: transform 0.2s;
+}
+
+.hnui-breadcrumb-dropdown-trigger.hnui-breadcrumb-dropdown-open .hnui-icon {
+  transform: rotate(180deg);
+}
+
+/* 下拉菜单容器 */
+.hnui-breadcrumb-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1050;
+  min-width: 160px;
+  max-height: 256px;
+  overflow-y: auto;
+  border: 0.5px solid #dcdcdc;
+  border-radius: 3px;
+  background: #ffffff;
+  box-sizing: border-box;
+  padding: 6px;
+  display: none;
+}
+
+.hnui-breadcrumb-dropdown-open + .hnui-breadcrumb-dropdown-menu {
+  display: block;
+}
+
+/* 下拉菜单项 */
+.hnui-breadcrumb-dropdown-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 7px;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--hnui-neutral-color-2);
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+  user-select: none;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.hnui-breadcrumb-dropdown-item:hover {
+  background-color: var(--hnui-info-bg);
+}
+
+/* === 尺寸变体 === */
+
+/* 小尺寸 */
+.hnui-breadcrumb-sm {
+  --hnui-breadcrumb-font-size: 12px;
+  --hnui-breadcrumb-line-height: 20px;
+  --hnui-breadcrumb-separator-margin: 0 6px;
+}
+
+.hnui-breadcrumb-sm .hnui-breadcrumb-link .hnui-icon {
+  font-size: 12px;
+}
+
+.hnui-breadcrumb-sm .hnui-breadcrumb-separator .hnui-icon {
+  font-size: 10px;
+}
+
+/* 大尺寸 */
+.hnui-breadcrumb-lg {
+  --hnui-breadcrumb-font-size: 16px;
+  --hnui-breadcrumb-line-height: 24px;
+  --hnui-breadcrumb-separator-margin: 0 10px;
+}
+
+.hnui-breadcrumb-lg .hnui-breadcrumb-link .hnui-icon {
+  font-size: 16px;
+}
+
+.hnui-breadcrumb-lg .hnui-breadcrumb-separator .hnui-icon {
+  font-size: 14px;
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-breadcrumb {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-breadcrumb-link {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-breadcrumb-link:hover {
+  color: var(--hnui-brand-color-normal);
+}
+
+.dark .hnui-breadcrumb-item-current .hnui-breadcrumb-link {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-breadcrumb-separator {
+  color: var(--hnui-neutral-color-5);
+}
+
+.dark .hnui-breadcrumb-dropdown-menu {
+  background: var(--hnui-neutral-color-8);
+  border-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-breadcrumb-dropdown-item {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-breadcrumb-dropdown-trigger {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-breadcrumb-dropdown-trigger:hover {
+  color: var(--hnui-brand-color-normal);
+}
+
+/* #endregion breadcrumb-all */

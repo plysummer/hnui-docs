@@ -1,0 +1,352 @@
+@import url("../vars.css");
+
+/* #region tooltip-all */
+
+/* ============================================
+   Tooltip 基础样式
+   ============================================ */
+.hnui-tooltip {
+  position: relative;
+  display: inline-block;
+  /* 定义箭头颜色变量 */
+  --hnui-tooltip-bg: rgba(0, 0, 0, 0.85);
+  --hnui-tooltip-color: var(--hnui-color-white);
+}
+
+/* Tooltip 内容容器 */
+.hnui-tooltip-content {
+  position: absolute;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--hnui-tooltip-color);
+  background-color: var(--hnui-tooltip-bg);
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Tooltip 显示状态 */
+.hnui-tooltip:hover .hnui-tooltip-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================
+   Tooltip 箭头
+   ============================================ */
+.hnui-tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+/* 不带箭头的样式 */
+.hnui-tooltip-no-arrow .hnui-tooltip-arrow {
+  display: none;
+}
+
+/* ============================================
+   Tooltip 位置 - 顶部
+   ============================================ */
+/* 顶部居中 */
+.hnui-tooltip-top .hnui-tooltip-content {
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hnui-tooltip-top .hnui-tooltip-arrow {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0 6px;
+  border-color: var(--hnui-tooltip-bg) transparent transparent transparent;
+}
+
+/* 顶部左对齐 */
+.hnui-tooltip-top-left .hnui-tooltip-content {
+  bottom: calc(100% + 8px);
+  left: 0;
+}
+
+.hnui-tooltip-top-left .hnui-tooltip-arrow {
+  top: 100%;
+  left: 16px;
+  border-width: 6px 6px 0 6px;
+  border-color: var(--hnui-tooltip-bg) transparent transparent transparent;
+}
+
+.hnui-tooltip-cursor .hnui-tooltip-content {
+  position: fixed;
+  pointer-events: none;
+  /* 位置将通过 JavaScript 动态设置 */
+  left: 0;
+  top: 0;
+  transform: translate(10px, 10px);
+}
+
+/* 顶部右对齐 */
+.hnui-tooltip-top-right .hnui-tooltip-content {
+  bottom: calc(100% + 8px);
+  right: 0;
+}
+
+.hnui-tooltip-top-right .hnui-tooltip-arrow {
+  top: 100%;
+  right: 16px;
+  border-width: 6px 6px 0 6px;
+  border-color: var(--hnui-tooltip-bg) transparent transparent transparent;
+}
+
+/* ============================================
+   Tooltip 位置 - 底部
+   ============================================ */
+/* 底部居中 */
+.hnui-tooltip-bottom .hnui-tooltip-content {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hnui-tooltip-bottom .hnui-tooltip-arrow {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 0 6px 6px 6px;
+  border-color: transparent transparent var(--hnui-tooltip-bg) transparent;
+}
+
+/* 底部左对齐 */
+.hnui-tooltip-bottom-left .hnui-tooltip-content {
+  top: calc(100% + 8px);
+  left: 0;
+}
+
+.hnui-tooltip-bottom-left .hnui-tooltip-arrow {
+  bottom: 100%;
+  left: 16px;
+  border-width: 0 6px 6px 6px;
+  border-color: transparent transparent var(--hnui-tooltip-bg) transparent;
+}
+
+/* 底部右对齐 */
+.hnui-tooltip-bottom-right .hnui-tooltip-content {
+  top: calc(100% + 8px);
+  right: 0;
+}
+
+.hnui-tooltip-bottom-right .hnui-tooltip-arrow {
+  bottom: 100%;
+  right: 16px;
+  border-width: 0 6px 6px 6px;
+  border-color: transparent transparent var(--hnui-tooltip-bg) transparent;
+}
+
+/* ============================================
+   Tooltip 位置 - 左侧
+   ============================================ */
+/* 左侧居中 */
+.hnui-tooltip-left .hnui-tooltip-content {
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hnui-tooltip-left .hnui-tooltip-arrow {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 0 6px 6px;
+  border-color: transparent transparent transparent var(--hnui-tooltip-bg);
+}
+
+/* 左侧顶部对齐 */
+.hnui-tooltip-left-top .hnui-tooltip-content {
+  right: calc(100% + 8px);
+  top: 0;
+}
+
+.hnui-tooltip-left-top .hnui-tooltip-arrow {
+  left: 100%;
+  top: 12px;
+  border-width: 6px 0 6px 6px;
+  border-color: transparent transparent transparent var(--hnui-tooltip-bg);
+}
+
+/* 左侧底部对齐 */
+.hnui-tooltip-left-bottom .hnui-tooltip-content {
+  right: calc(100% + 8px);
+  bottom: 0;
+}
+
+.hnui-tooltip-left-bottom .hnui-tooltip-arrow {
+  left: 100%;
+  bottom: 12px;
+  border-width: 6px 0 6px 6px;
+  border-color: transparent transparent transparent var(--hnui-tooltip-bg);
+}
+
+/* ============================================
+   Tooltip 位置 - 右侧
+   ============================================ */
+/* 右侧居中 */
+.hnui-tooltip-right .hnui-tooltip-content {
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hnui-tooltip-right .hnui-tooltip-arrow {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 6px 6px 6px 0;
+  border-color: transparent var(--hnui-tooltip-bg) transparent transparent;
+}
+
+/* 右侧顶部对齐 */
+.hnui-tooltip-right-top .hnui-tooltip-content {
+  left: calc(100% + 8px);
+  top: 0;
+}
+
+.hnui-tooltip-right-top .hnui-tooltip-arrow {
+  right: 100%;
+  top: 12px;
+  border-width: 6px 6px 6px 0;
+  border-color: transparent var(--hnui-tooltip-bg) transparent transparent;
+}
+
+/* 右侧底部对齐 */
+.hnui-tooltip-right-bottom .hnui-tooltip-content {
+  left: calc(100% + 8px);
+  bottom: 0;
+}
+
+.hnui-tooltip-right-bottom .hnui-tooltip-arrow {
+  right: 100%;
+  bottom: 12px;
+  border-width: 6px 6px 6px 0;
+  border-color: transparent var(--hnui-tooltip-bg) transparent transparent;
+}
+
+/* ============================================
+   Tooltip 主题
+   ============================================ */
+/* 默认主题（黑色） - 已在基础样式中定义 */
+
+/* 品牌色主题 */
+.hnui-tooltip-brand {
+  --hnui-tooltip-bg: var(--hnui-brand-color10);
+  --hnui-tooltip-color: var(--hnui-brand-color);
+}
+
+/* 成功色主题 */
+.hnui-tooltip-success {
+  --hnui-tooltip-bg: #e6f7f1;
+  --hnui-tooltip-color: var(--hnui-success-color);
+}
+
+/* 警告色主题 */
+.hnui-tooltip-warning {
+  --hnui-tooltip-bg: #fffbe6;
+  --hnui-tooltip-color: var(--hnui-warning-color);
+}
+
+/* 危险色主题 */
+.hnui-tooltip-danger {
+  --hnui-tooltip-bg: #ffe6e6;
+  --hnui-tooltip-color: var(--hnui-danger-color);
+}
+
+/* 亮色主题 */
+.hnui-tooltip-light {
+  --hnui-tooltip-bg: var(--hnui-color-white);
+}
+
+.hnui-tooltip-light .hnui-tooltip-content {
+  color: var(--hnui-text-color);
+  border: 1px solid var(--hnui-border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* 亮色主题箭头边框效果 */
+.hnui-tooltip-light.hnui-tooltip-top .hnui-tooltip-arrow::before,
+.hnui-tooltip-light.hnui-tooltip-top-left .hnui-tooltip-arrow::before,
+.hnui-tooltip-light.hnui-tooltip-top-right .hnui-tooltip-arrow::before {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 7px 7px 0 7px;
+  border-style: solid;
+  border-color: var(--hnui-border-color) transparent transparent transparent;
+  z-index: -1;
+}
+
+/* ============================================
+   跟随鼠标
+   ============================================ */
+.hnui-tooltip-cursor .hnui-tooltip-content {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-tooltip {
+  --hnui-tooltip-bg: rgba(255, 255, 255, 0.9);
+}
+
+.dark .hnui-tooltip-content {
+  color: var(--hnui-text-color);
+}
+
+/* 暗色模式下的主题色保持不变 */
+.dark .hnui-tooltip-brand {
+  --hnui-tooltip-bg: var(--hnui-brand-color);
+}
+
+.dark .hnui-tooltip-brand .hnui-tooltip-content {
+  color: var(--hnui-color-white);
+}
+
+.dark .hnui-tooltip-success {
+  --hnui-tooltip-bg: var(--hnui-success-color);
+}
+
+.dark .hnui-tooltip-success .hnui-tooltip-content {
+  color: var(--hnui-color-white);
+}
+
+.dark .hnui-tooltip-warning {
+  --hnui-tooltip-bg: var(--hnui-warning-color);
+}
+
+.dark .hnui-tooltip-warning .hnui-tooltip-content {
+  color: var(--hnui-color-white);
+}
+
+.dark .hnui-tooltip-danger {
+  --hnui-tooltip-bg: var(--hnui-danger-color);
+}
+
+.dark .hnui-tooltip-danger .hnui-tooltip-content {
+  color: var(--hnui-color-white);
+}
+
+.dark .hnui-tooltip-light {
+  --hnui-tooltip-bg: var(--hnui-neutral-color-7);
+}
+
+.dark .hnui-tooltip-light .hnui-tooltip-content {
+  border-color: var(--hnui-neutral-color-6);
+}
+
+/* #endregion tooltip-all */

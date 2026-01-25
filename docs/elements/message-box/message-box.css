@@ -1,0 +1,156 @@
+@import url("../vars.css");
+
+.docs-demo-items {
+  display: flex;
+  flex-direction: column;
+}
+
+/* #region message-box-all */
+
+/* === MessageBox 容器 === */
+.hnui-message-box {
+  --hnui-message-box-min-width: 480px;
+  --hnui-message-box-max-width: 960px;
+  --hnui-message-box-padding: 24px;
+  --hnui-message-box-border-radius: 6px;
+  --hnui-message-box-title-font-size: 18px;
+  --hnui-message-box-title-line-height: 26px;
+  --hnui-message-box-content-font-size: 14px;
+  --hnui-message-box-content-line-height: 22px;
+
+  position: relative;
+  min-width: var(--hnui-message-box-min-width);
+  max-width: var(--hnui-message-box-max-width);
+  border-radius: var(--hnui-message-box-border-radius);
+  padding: var(--hnui-message-box-padding);
+  box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.08),
+    0px 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0px 9px 28px 8px rgba(0, 0, 0, 0.05);
+  z-index: 1;
+  background-color: var(--hnui-color-white);
+}
+
+.hnui-message-box-wrap {
+  position: relative;
+  padding: 24px;
+}
+
+.hnui-message-box-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* === MessageBox 头部 === */
+.hnui-message-box-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.hnui-message-box-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  font-size: 32px;
+}
+
+.hnui-message-box-title {
+  flex: 1;
+  font-size: var(--hnui-message-box-title-font-size);
+  line-height: var(--hnui-message-box-title-line-height);
+  font-weight: 500;
+  color: var(--hnui-text-color);
+}
+
+.hnui-message-box-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  color: var(--hnui-neutral-color-4);
+  transition: color 0.2s;
+}
+
+.hnui-message-box-close:hover {
+  color: var(--hnui-text-color);
+}
+
+.hnui-message-box-close .hnui-icon {
+  font-size: 14px;
+}
+
+/* === MessageBox 内容 === */
+.hnui-message-box-content {
+  font-size: var(--hnui-message-box-content-font-size);
+  line-height: var(--hnui-message-box-content-line-height);
+  color: var(--hnui-neutral-color-4);
+  margin-bottom: 24px;
+}
+
+/* === MessageBox 底部按钮 === */
+.hnui-message-box-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* === 图标颜色变体 === */
+
+/* Info - 信息 */
+.hnui-message-box-info .hnui-message-box-icon {
+  color: var(--hnui-brand-color-normal);
+}
+
+/* Warning - 警告 */
+.hnui-message-box-warning .hnui-message-box-icon {
+  color: var(--hnui-warning-color);
+}
+
+/* Error - 错误 */
+.hnui-message-box-error .hnui-message-box-icon {
+  color: var(--hnui-danger-color);
+}
+
+/* Success - 成功 */
+.hnui-message-box-success .hnui-message-box-icon {
+  color: var(--hnui-success-color);
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-message-box {
+  background: var(--hnui-neutral-color-8);
+  box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.18),
+    0px 3px 6px -4px rgba(0, 0, 0, 0.22),
+    0px 9px 28px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dark .hnui-message-box-title {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-message-box-content {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-message-box-close {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-message-box-close:hover {
+  color: var(--hnui-neutral-color-2);
+}
+
+/* #endregion message-box-all */

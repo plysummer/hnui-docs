@@ -1,0 +1,53 @@
+@import url("../vars.css");
+
+/* #region empty-page-all */
+
+/* === 空状态容器 === */
+.hnui-empty {
+  --hnui-card-border-color: var(--hnui-border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 400px;
+  padding: 24px;
+  text-align: center;
+  border: 1px solid var(--hnui-card-border-color);
+  border-radius: 4px;
+}
+
+/* === 图标容器 === */
+.hnui-empty-image {
+  width: 240px;
+  height: 180px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === 文本内容 === */
+.hnui-empty-title {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--hnui-text-color);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.hnui-empty-description {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--hnui-neutral-color-4);
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-empty-title {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-empty-description {
+  color: var(--hnui-neutral-color-4);
+}
+
+/* #endregion empty-page-all */

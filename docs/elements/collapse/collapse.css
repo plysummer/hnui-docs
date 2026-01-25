@@ -1,0 +1,109 @@
+@import url("../vars.css");
+
+/* #region collapse-all */
+
+/* === 折叠面板容器 === */
+.hnui-collapse {
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 6px;
+  background-color: transparent;
+}
+
+/* === 折叠项 === */
+.hnui-collapse-item {
+  border-bottom: 1px solid var(--hnui-border-color);
+}
+
+.hnui-collapse-item:last-child {
+  border-bottom: none;
+}
+
+/* === 折叠项头部 === */
+.hnui-collapse-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s;
+  background-color: transparent;
+}
+
+.hnui-collapse-header:hover {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+/* 头部内容区域 */
+.hnui-collapse-header-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 展开图标 */
+.hnui-collapse-expand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--hnui-text-color);
+  transition: transform 0.3s;
+}
+
+.hnui-collapse-item-active .hnui-collapse-expand-icon {
+  transform: rotate(90deg);
+}
+
+/* 标题文本 */
+.hnui-collapse-title {
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  line-height: 22px;
+}
+
+/* 额外内容（右侧插槽） */
+.hnui-collapse-extra {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === 折叠内容区域 === */
+.hnui-collapse-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.hnui-collapse-item-active .hnui-collapse-content {
+  max-height: 1000px;
+}
+
+.hnui-collapse-content-box {
+  padding: 16px;
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  line-height: 22px;
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-collapse {
+  border-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-collapse-item {
+  border-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-collapse-header:hover {
+  background-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-collapse-content {
+  background-color: var(--hnui-neutral-color-6);
+}
+
+/* #endregion collapse-all */

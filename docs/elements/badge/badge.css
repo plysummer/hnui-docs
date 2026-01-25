@@ -1,0 +1,112 @@
+@import url('../vars.css');
+/* #region badge-all */
+@import url('../button/button.css');
+
+/* ============================================
+   徽标容器
+   ============================================ */
+.hnui-badge {
+  position: relative;
+  display: inline-block;
+}
+.hnui-icon {
+  font-size: 16px;
+}
+
+/* ============================================
+   徽标基础样式
+   ============================================ */
+.hnui-badge-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  background-color: var(--hnui-danger-color);
+  color: var(--hnui-color-white);
+  font-size: 12px;
+  line-height: 1;
+  border-radius: 9px;
+  white-space: nowrap;
+  font-family: var(--hnui-font-family);
+  box-sizing: border-box;
+}
+
+/* ============================================
+   红点样式
+   ============================================ */
+.hnui-badge-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: var(--hnui-danger-color);
+  border-radius: 50%;
+}
+
+/* ============================================
+   方形徽标
+   ============================================ */
+.hnui-badge-count.hnui-badge-square {
+  border-radius: 3px;
+}
+
+/* ============================================
+   小尺寸徽标
+   ============================================ */
+.hnui-badge-count.hnui-badge-small {
+  min-width: 14px;
+  height: 14px;
+  padding: 0 4px;
+  font-size: 10px;
+  border-radius: 7px;
+}
+
+.hnui-badge-count.hnui-badge-small.hnui-badge-square {
+  border-radius: 2px;
+}
+
+.hnui-badge-dot.hnui-badge-small {
+  width: 6px;
+  height: 6px;
+}
+
+/* ============================================
+   徽标内容（用于包裹按钮、图标等）
+   ============================================ */
+.hnui-badge-content {
+  display: inline-block;
+}
+
+/* ============================================
+   演示辅助样式
+   ============================================ */
+.hnui-badge-demo-icon {
+  font-size: 24px;
+  color: var(--hnui-text-color);
+}
+
+/* ============================================
+   暗色模式适配
+   ============================================ */
+.dark .hnui-badge-count {
+  background-color: var(--hnui-danger-color);
+  color: var(--hnui-color-white);
+}
+
+.dark .hnui-badge-dot {
+  background-color: var(--hnui-danger-color);
+}
+
+.dark .hnui-badge-demo-icon {
+  color: var(--hnui-neutral-color-2);
+}
+
+/* #endregion badge-all */

@@ -1,0 +1,250 @@
+@import url("../vars.css");
+
+/* #region button-all */
+
+[type="button"]:not(:disabled),
+[type="reset"]:not(:disabled),
+[type="submit"]:not(:disabled),
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+.hnui-btn {
+  --hnui-btn-padding-x: 15px;
+  --hnui-btn-padding-y: 5px;
+  /* --hnui-btn-font-family: "DIN"; */
+  --hnui-btn-font-size: 14px;
+  --hnui-btn-font-weight: 400;
+  --hnui-btn-line-height: 1.5;
+
+  --hnui-btn-transparent: var(--hnui-control-transparent);
+  --hnui-btn-color: var(--hnui-text-color);
+  --hnui-btn-bg: var(--hnui-btn-transparent);
+  --hnui-btn-border-width: var(--hnui-border-width);
+  --hnui-btn-border-color: var(--hnui-border-color);
+  --hnui-btn-border-radius: 3px;
+
+  --hnui-btn-hover-bg: var(--hnui-info-bg);
+  --hnui-btn-hover-border-color: var(--hnui-info-bg);
+
+  --hnui-btn-active-color: var(--hnui-text-color);
+  --hnui-btn-active-bg: var(--hnui-neutral-color-6);
+  --hnui-btn-active-border-color: var(--hnui-neutral-color-6);
+
+  --hnui-btn-disabled-opacity: 0.24;
+
+  display: inline-block;
+  padding: var(--hnui-btn-padding-y) var(--hnui-btn-padding-x);
+  font-family: var(--hnui-btn-font-family);
+  font-size: var(--hnui-btn-font-size);
+  font-weight: var(--hnui-btn-font-weight);
+  line-height: var(--hnui-btn-line-height);
+  color: var(--hnui-btn-color);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  border: var(--hnui-btn-border-width) solid var(--hnui-btn-border-color);
+  border-radius: var(--hnui-btn-border-radius);
+  background-color: var(--hnui-btn-bg);
+}
+
+.hnui-btn:hover,
+.hnui-btn.hover {
+  color: var(--hnui-btn-hover-color);
+  background-color: var(--hnui-btn-hover-bg);
+  border-color: var(--hnui-btn-hover-border-color);
+}
+
+.hnui-btn.disabled,
+.hnui-btn:disabled,
+fieldset:disabled .hnui-btn {
+  color: var(--hnui-btn-disabled-color);
+  pointer-events: none;
+  background-color: var(--hnui-btn-disabled-bg);
+  border-color: var(--hnui-btn-disabled-border-color);
+  opacity: var(--hnui-btn-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.hnui-btn.dashed {
+  border-style: dashed;
+}
+
+.hnui-btn-check:checked + .hnui-btn,
+.hnui-btn.active,
+.hnui-btn.show,
+.hnui-btn:first-child:active,
+:not(.hnui-btn-check) + .hnui-btn:active {
+  color: var(--hnui-btn-active-color);
+  background-color: var(--hnui-btn-active-bg);
+  border-color: var(--hnui-btn-active-border-color);
+}
+
+.hnui-btn-primary {
+  --hnui-btn-color: #fff;
+  --hnui-btn-bg: var(--hnui-brand-color);
+  --hnui-btn-border-color: var(--hnui-brand-color);
+  --hnui-btn-hover-color: #fff;
+  --hnui-btn-hover-bg: var(--hnui-brand-color-hover);
+  --hnui-btn-hover-border-color: var(--hnui-brand-color-hover);
+  --hnui-btn-active-color: #fff;
+  --hnui-btn-active-bg: var(--hnui-brand-color-active);
+  --hnui-btn-active-border-color: var(--hnui-brand-color-active);
+  --hnui-btn-disabled-color: #fff;
+  --hnui-btn-disabled-bg: var(--hnui-brand-color);
+  --hnui-btn-disabled-border-color: var(--hnui-brand-color);
+}
+
+.hnui-btn-info {
+  --hnui-btn-color: var(--hnui-text-color);
+  --hnui-btn-bg: var(--hnui-info-bg);
+  --hnui-btn-border-color: var(--hnui-info-bg);
+  --hnui-btn-hover-color: var(--hnui-text-color);
+  --hnui-btn-hover-bg: var(--hnui-neutral-color-7);
+  --hnui-btn-hover-border-color: var(--hnui-neutral-color-7);
+  --hnui-btn-active-color: var(--hnui-text-color);
+  --hnui-btn-active-bg: var(--hnui-neutral-color-6);
+  --hnui-btn-active-border-color: var(--hnui-neutral-color-6);
+  --hnui-btn-disabled-color: var(--hnui-text-color);
+  --hnui-btn-disabled-bg: var(--hnui-info-bg);
+  --hnui-btn-disabled-border-color: var(--hnui-info-bg);
+}
+
+.hnui-btn-text {
+  --hnui-btn-color: var(--hnui-text-color);
+  --hnui-btn-bg: transparent;
+  --hnui-btn-border-color: transparent;
+  --hnui-btn-hover-color: var(--hnui-brand-color-normal);
+  --hnui-btn-hover-bg: transparent;
+  --hnui-btn-hover-border-color: transparent;
+  --hnui-btn-active-color: var(--hnui-brand-color-active);
+  --hnui-btn-active-bg: transparent;
+  --hnui-btn-active-border-color: transparent;
+  --hnui-btn-disabled-color: var(--hnui-disabled-color);
+  --hnui-btn-disabled-bg: transparent;
+  --hnui-btn-disabled-border-color: transparent;
+  --hnui-btn-disabled-opacity: 1;
+}
+
+/* outline */
+
+.hnui-btn-outline-primary {
+  --hnui-btn-color: var(--hnui-text-color);
+  --hnui-btn-bg: var(--hnui-btn-transparent);
+  --hnui-btn-border-color: var(--hnui-border-color);
+  --hnui-btn-hover-color: var(--hnui-brand-color-normal);
+  --hnui-btn-hover-bg: var(--hnui-brand-color10);
+  --hnui-btn-hover-border-color: var(--hnui-brand-color6);
+  --hnui-btn-active-color: var(--hnui-brand-color-active);
+  --hnui-btn-active-bg: var(--hnui-brand-color10);
+  --hnui-btn-active-border-color: var(--hnui-brand-color-active);
+  --hnui-btn-disabled-color: var(--hnui-disabled-color);
+  --hnui-btn-disabled-bg: var(--hnui-disabled-bg-color);
+  --hnui-btn-disabled-border-color: var(--hnui-border-color);
+  --hnui-btn-disabled-opacity: 1;
+}
+
+.hnui-btn.hnui-btn-sm {
+  --hnui-btn-padding-x: 7px;
+  --hnui-btn-padding-y: 2px;
+  --hnui-btn-font-size: 12px;
+}
+.hnui-btn.hnui-btn-lg {
+  --hnui-btn-padding-x: 23px;
+  --hnui-btn-padding-y: 8px;
+  --hnui-btn-font-size: 16px;
+}
+
+.hnui-btn.shape-round.hnui-btn {
+  border-radius: var(--hnui-control-height);
+  height: var(--hnui-control-height);
+  padding-inline-start: calc(var(--hnui-control-height) / 2);
+  padding-inline-end: calc(var(--hnui-control-height) / 2);
+}
+
+.hnui-btn.shape-round.hnui-btn.hnui-btn-sm {
+  border-radius: var(--hnui-control-height-sm);
+  height: var(--hnui-control-height-sm);
+  padding-inline-start: calc(var(--hnui-control-height-sm) / 2);
+  padding-inline-end: calc(var(--hnui-control-height-sm) / 2);
+}
+
+.hnui-btn.shape-round.hnui-btn.hnui-btn-lg {
+  border-radius: var(--hnui-control-height-lg);
+  height: var(--hnui-control-height-lg);
+  padding-inline-start: calc(var(--hnui-control-height-lg) / 2);
+  padding-inline-end: calc(var(--hnui-control-height-lg) / 2);
+}
+
+.hnui-btn.shape-circle {
+  min-width: var(--hnui-control-height);
+  height: var(--hnui-control-height);
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+  border-radius: 50%;
+}
+
+.hnui-btn.shape-circle.hnui-btn-sm {
+  min-width: var(--hnui-control-height-sm);
+  height: var(--hnui-control-height-sm);
+}
+
+.hnui-btn.shape-circle.hnui-btn-lg {
+  min-width: var(--hnui-control-height-lg);
+  height: var(--hnui-control-height-lg);
+}
+
+.hnui-btn.icon-only {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--hnui-control-height);
+  height: var(--hnui-control-height);
+  padding-inline-start: 0;
+  padding-inline-end: 0;
+}
+
+.hnui-btn.icon-only.hnui-btn-sm {
+  width: var(--hnui-control-height-sm);
+  height: var(--hnui-control-height-sm);
+}
+
+.hnui-btn.icon-only.hnui-btn-lg {
+  width: var(--hnui-control-height-lg);
+  height: var(--hnui-control-height-lg);
+}
+
+.hnui-btn.icon-only.shape-round,
+.hnui-btn.icon-only.shape-round.hnui-btn-sm,
+.hnui-btn.icon-only.shape-round.hnui-btn-lg {
+  width: auto;
+}
+
+.hnui-btn .hnui-btn-icon {
+  display: inline-block;
+  line-height: 0;
+}
+
+.hnui-btn .hnui-btn-icon > img {
+  width: var(--hnui-btn-font-size);
+  height: var(--hnui-btn-font-size);
+}
+.hnui-btn.disabled .hnui-btn-icon > img {
+  opacity: 0.24;
+}
+
+.hnui-btn:not(.icon-only) > .hnui-btn-icon.hnui-btn-loading-icon,
+.hnui-btn:not(.icon-only) > .hnui-btn-icon:not(:last-child) {
+  margin-inline-end: 7px;
+}
+
+.hnui-btn > * {
+  vertical-align: middle;
+}
+
+/* #endregion button-all */

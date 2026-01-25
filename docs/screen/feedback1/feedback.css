@@ -1,0 +1,157 @@
+@import '../vars.css';
+
+/* #region dialog-all */
+
+/* 容器 */
+.hn-dialog-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+/* 对话框容器 */
+.hn-dialog {
+  position: relative;
+  width: 420px;
+  background:
+    linear-gradient(#0a2852, #0a2852) padding-box,
+    linear-gradient(
+        180deg,
+        #1a4dde 0%,
+        var(--hn-color-auxiliary-blue) 28%,
+        #e8fdfe 46%,
+        var(--hn-color-primary) 78%,
+        var(--hn-color-auxiliary-blue) 100%
+      )
+      border-box;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  box-shadow: inset 0px 0px 68px 0px #073f8d;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* 对话框头部 */
+.hn-dialog-header {
+  padding: 22px 24px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hn-dialog-overlay .hn-dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+  margin-top: 0;
+}
+
+.hn-dialog-base .hn-dialog-title {
+  color: #80eeff;
+}
+
+/* 标题图标 */
+.hn-dialog-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hn-dialog-icon--warning {
+  color: var(--hn-color-warning);
+}
+
+.hn-dialog-icon--warning::before {
+  content: '⚠';
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* 关闭按钮 */
+.hn-dialog-close {
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  color: var(--hn-text-level-4);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.hn-dialog-close:hover {
+  color: var(--hn-color-text-white);
+}
+
+/* 对话框内容 */
+.hn-dialog-body {
+  padding: 20px;
+  color: var(--hn-text-level-2);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* 对话框底部 */
+.hn-dialog-footer {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* 底部按钮 */
+.hn-dialog-button {
+  min-width: 80px;
+  height: 28px;
+  padding: 0 16px;
+  border-radius: 2px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+  line-height: 1;
+  border-radius: 2px;
+}
+
+.hn-dialog-button--default {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #34547f;
+  color: #b5cae6;
+}
+
+.hn-dialog-button--default:hover {
+  border-color: var(--hn-color-primary);
+  color: var(--hn-color-primary);
+}
+
+.hn-dialog-button--primary {
+  background:
+    linear-gradient(180deg, #0f1f51 0%, #004891 100%) padding-box,
+    linear-gradient(142deg, #62ceff 34%, #a8d5ff 77%) border-box;
+  border: 1px solid transparent;
+  color: var(--hn-color-text-white);
+  box-shadow: inset 0px -4px 6px 0px #2eafff;
+}
+
+.hn-dialog-button--primary:hover {
+  background: var(--hn-brand-level-1);
+  border-color: var(--hn-brand-level-1);
+  box-shadow: 0 0 12px rgba(67, 159, 255, 0.7);
+}
+
+/* #endregion dialog-all */

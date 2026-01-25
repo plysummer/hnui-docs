@@ -1,0 +1,228 @@
+@import url('../vars.css');
+/* #region tree-all */
+@import url('../checkbox/checkbox.css');
+@import url('../icon/icon.css');
+/* ============================================
+   树形控件容器
+   ============================================ */
+.hnui-tree {
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  line-height: 1.5;
+}
+
+/* ============================================
+   树节点
+   ============================================ */
+.hnui-tree-node {
+  position: relative;
+  display: block;
+}
+
+.hnui-tree-node-content {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-radius: 3px;
+}
+
+.hnui-tree-node-content:hover {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.hnui-tree-node.is-active > .hnui-tree-node-content {
+  background-color: var(--hnui-neutral-color-7);
+  color: var(--hnui-brand-color);
+}
+
+.hnui-tree-node.is-disabled > .hnui-tree-node-content {
+  color: var(--hnui-disabled-color);
+  cursor: not-allowed;
+}
+.hnui-tree-node.is-disabled .hnui-tree-node-checkbox {
+  background-color: var(--hnui-brand-color-disabled-bg);
+}
+
+.hnui-tree-node.is-disabled > .hnui-tree-node-content:hover {
+  background-color: transparent;
+}
+
+/* ============================================
+   展开/折叠图标
+   ============================================ */
+.hnui-tree-node-expand {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  color: var(--hnui-text-color);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.hnui-tree-node-expand.is-leaf {
+  visibility: hidden;
+}
+
+.hnui-tree-node.is-expanded > .hnui-tree-node-content > .hnui-tree-node-expand {
+  transform: rotate(90deg);
+}
+
+/* ============================================
+   节点标签
+   ============================================ */
+.hnui-tree-node-label {
+  flex: 1;
+  padding: 0 4px;
+  user-select: none;
+}
+
+/* ============================================
+   子节点容器
+   ============================================ */
+.hnui-tree-node-children {
+  padding-left: 20px;
+}
+
+/* ============================================
+   可选择树（带 checkbox）
+   ============================================ */
+.hnui-tree-checkable .hnui-tree-node-content {
+  padding-left: 4px;
+}
+
+.hnui-tree-node-checkbox {
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   操作图标
+   ============================================ */
+.hnui-tree-node-actions {
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding-left: 8px;
+}
+
+.hnui-tree-node-action {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--hnui-neutral-color-4);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  margin-left: 8px;
+}
+
+.hnui-tree-node-action:hover {
+  color: var(--hnui-text-color);
+}
+
+/* ============================================
+   连接线树
+   ============================================ */
+.hnui-tree-line .hnui-tree-node {
+  position: relative;
+}
+
+.hnui-tree-line .hnui-tree-node-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* 垂直连接线 - 对齐展开箭头中心 */
+.hnui-tree-line .hnui-tree-node::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--hnui-border-color);
+  z-index: 0;
+}
+
+/* 水平连接线 */
+.hnui-tree-line .hnui-tree-node::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 14px;
+  width: 14px;
+  height: 1px;
+  background-color: var(--hnui-border-color);
+  z-index: 0;
+}
+
+/* 最后一个子节点的竖线只到中间 */
+.hnui-tree-line .hnui-tree-node:last-child::before {
+  bottom: auto;
+  height: 15px;
+}
+
+/* 根节点不显示连接线 */
+.hnui-tree-line > .hnui-tree-node::before,
+.hnui-tree-line > .hnui-tree-node::after {
+  display: none;
+}
+
+/* 子节点容器的垂直线调整 */
+.hnui-tree-line .hnui-tree-node-children {
+  position: relative;
+}
+
+/* 展开节点的第一个子节点连接线从父节点内容中间开始 */
+.hnui-tree-line
+  .hnui-tree-node.is-expanded
+  > .hnui-tree-node-children
+  > .hnui-tree-node:first-child::before {
+  top: -8px;
+}
+
+/* ============================================
+   暗色模式适配
+   ============================================ */
+.dark .hnui-tree {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-tree-node-content:hover {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.dark .hnui-tree-node.is-active > .hnui-tree-node-content {
+  background-color: rgba(31, 120, 255, 0.2);
+  color: var(--hnui-brand-color);
+}
+
+.dark .hnui-tree-node.is-disabled > .hnui-tree-node-content {
+  color: var(--hnui-disabled-color);
+}
+
+.dark .hnui-tree-node-expand {
+  color: var(--hnui-neutral-color-3);
+}
+
+.dark .hnui-tree-node-action {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-tree-node-action:hover {
+  color: var(--hnui-neutral-color-2);
+}
+
+.dark .hnui-tree-line .hnui-tree-node::before,
+.dark .hnui-tree-line .hnui-tree-node::after {
+  background-color: var(--hnui-neutral-color-6);
+}
+
+/* #endregion tree-all */

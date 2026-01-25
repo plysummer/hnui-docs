@@ -1,0 +1,213 @@
+@import url("../vars.css");
+
+
+/* #region progress-all */
+
+/* ========== 线性进度条 ========== */
+
+/* 线性进度条容器 */
+.hnui-progress-linear {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 500px;
+}
+
+/* 线性进度条轨道 */
+.hnui-progress-linear-track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  background-color: var(--hnui-neutral-color-6);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+/* 线性进度条填充 */
+.hnui-progress-linear-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background-color: var(--hnui-brand-color);
+  transition: width 0.3s ease;
+}
+
+/* 线性进度条文字（外显） */
+.hnui-progress-linear-text {
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  white-space: nowrap;
+  min-width: 48px;
+  text-align: right;
+}
+
+/* 线性进度条文字（内显） */
+.hnui-progress-linear-inner {
+  position: relative;
+}
+.hnui-progress-linear-inner .hnui-progress-linear-track {
+  height: 16px;
+}
+
+.hnui-progress-linear-inner-text {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--hnui-color-white);
+  white-space: nowrap;
+}
+
+/* 特殊处理：进度 0-10% 时，文字显示在进度条右侧 */
+.hnui-progress-linear-inner.is-low .hnui-progress-linear-inner-text {
+  left: 10%;
+  color: var(--hnui-text-color);
+}
+
+/* ========== 线性进度条状态 ========== */
+
+/* 进行中（默认） */
+.hnui-progress-linear-bar.is-active {
+  background-color: var(--hnui-brand-color);
+}
+
+/* 完成 */
+.hnui-progress-linear-bar.is-success {
+  background-color: var(--hnui-success-color);
+}
+
+/* 中断 */
+.hnui-progress-linear-bar.is-warning {
+  background-color: var(--hnui-warning-color);
+}
+
+/* 错误 */
+.hnui-progress-linear-bar.is-exception {
+  background-color: var(--hnui-danger-color);
+}
+
+/* 状态图标 */
+.hnui-progress-linear-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  color: var(--hnui-color-white);
+}
+
+.hnui-progress-linear-icon.is-success {
+  background-color: var(--hnui-success-color);
+}
+
+.hnui-progress-linear-icon.is-warning {
+  background-color: var(--hnui-warning-color);
+}
+
+.hnui-progress-linear-icon.is-exception {
+  background-color: var(--hnui-danger-color);
+}
+
+/* ========== 环形进度条 ========== */
+
+.hnui-progress-circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hnui-progress-circle-svg {
+  transform: rotate(-90deg);
+}
+
+.hnui-progress-circle-track {
+  fill: none;
+  stroke: var(--hnui-neutral-color-6);
+  stroke-width: 8;
+}
+
+.hnui-progress-circle-bar {
+  fill: none;
+  stroke: var(--hnui-brand-color);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+/* 环形进度条文字/图标 */
+.hnui-progress-circle-content {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--hnui-text-color);
+}
+
+/* ========== 环形进度条状态 ========== */
+
+/* 进行中（默认） */
+.hnui-progress-circle-bar.is-active {
+  stroke: var(--hnui-brand-color);
+}
+
+/* 完成 */
+.hnui-progress-circle-bar.is-success {
+  stroke: var(--hnui-success-color);
+}
+
+/* 中断 */
+.hnui-progress-circle-bar.is-warning {
+  stroke: var(--hnui-warning-color);
+}
+
+/* 错误 */
+.hnui-progress-circle-bar.is-exception {
+  stroke: var(--hnui-danger-color);
+}
+
+/* 状态图标 */
+.hnui-progress-circle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.hnui-progress-circle-icon.is-success {
+  color: var(--hnui-success-color);
+}
+
+.hnui-progress-circle-icon.is-warning {
+  color: var(--hnui-warning-color);
+}
+
+.hnui-progress-circle-icon.is-exception {
+  color: var(--hnui-danger-color);
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-progress-linear-track {
+  background-color: var(--hnui-neutral-color-7);
+}
+
+.dark .hnui-progress-circle-track {
+  stroke: var(--hnui-neutral-color-7);
+}
+
+.dark .hnui-progress-linear-text,
+.dark .hnui-progress-circle-content {
+  color: var(--hnui-neutral-color-3);
+}
+
+.dark .hnui-progress-linear-inner.is-low .hnui-progress-linear-inner-text {
+  color: var(--hnui-neutral-color-3);
+}
+
+/* #endregion progress-all */

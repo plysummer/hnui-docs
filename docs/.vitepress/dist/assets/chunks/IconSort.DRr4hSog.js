@@ -1,0 +1,1 @@
+import{_ as t,c as r,o as n,j as o}from"./framework.BS9AG92T.js";const s={},c={fill:"none",viewBox:"0 0 24 24",width:"1em",height:"1em"};function a(i,e){return n(),r("svg",c,[...e[0]||(e[0]=[o("g",null,[o("path",{stroke:"currentColor","stroke-width":"2",d:"M6 10L12 4L18 10M6 14L12 20L18 14"})],-1)])])}const l=t(s,[["render",a]]);export{l as I};

@@ -1,0 +1,503 @@
+@import url("../vars.css");
+
+/* === 表单辅助样式类 === */
+@import url("../input/input.css");
+@import url("../checkbox/checkbox.css");
+@import url("../radio/radio.css");
+@import url("../switch/switch.css");
+@import url("../select/select.css");
+@import url("../tag/tag.css");
+@import url("../button/button.css");
+
+.hnui-form-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.hnui-form-label-top .hnui-form-actions,
+.hnui-form-layout-vertical .hnui-form-actions {
+  padding-left: 0;
+}
+
+/* #region form-all */
+
+/* === 表单容器 === */
+.hnui-form {
+  width: 100%;
+  font-size: 14px;
+  color: var(--hnui-text-color);
+}
+
+/* === 表单项 === */
+.hnui-form-item {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.hnui-form-item:last-child {
+  margin-bottom: 0;
+}
+
+/* === 表单项标签 === */
+.hnui-form-item-label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  line-height: 32px;
+}
+
+/* 必填标识 */
+.hnui-form-item-required {
+  color: var(--hnui-danger-color);
+  margin-right: 4px;
+}
+
+/* 帮助提示图标 */
+.hnui-form-item-help {
+  margin-left: 4px;
+  color: var(--hnui-neutral-color-4);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.hnui-form-item-help:hover {
+  color: var(--hnui-text-color);
+}
+
+/* === 表单项内容区 === */
+.hnui-form-item-content {
+  flex: 1;
+  position: relative;
+}
+
+/* === 表单项说明文字 === */
+.hnui-form-item-extra {
+  font-size: 12px;
+  color: var(--hnui-neutral-color-4);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* === 表单项错误提示 === */
+.hnui-form-item-error {
+  font-size: 12px;
+  color: var(--hnui-danger-color);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* === 表单项警告提示 === */
+.hnui-form-item-warning {
+  font-size: 12px;
+  color: var(--hnui-warning-color);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* === 表单项成功提示 === */
+.hnui-form-item-success {
+  font-size: 12px;
+  color: var(--hnui-success-color);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* === 表单校验状态 === */
+/* 错误状态 */
+.hnui-form-item-has-error .hnui-form-item-content input,
+.hnui-form-item-has-error .hnui-form-item-content select,
+.hnui-form-item-has-error .hnui-form-item-content textarea {
+  border-color: var(--hnui-danger-color);
+}
+
+.hnui-form-item-has-error .hnui-form-item-content input:focus,
+.hnui-form-item-has-error .hnui-form-item-content select:focus,
+.hnui-form-item-has-error .hnui-form-item-content textarea:focus {
+  border-color: var(--hnui-danger-color);
+}
+
+/* 警告状态 */
+.hnui-form-item-has-warning .hnui-form-item-content input,
+.hnui-form-item-has-warning .hnui-form-item-content select,
+.hnui-form-item-has-warning .hnui-form-item-content textarea {
+  border-color: var(--hnui-warning-color);
+}
+
+.hnui-form-item-has-warning .hnui-form-item-content input:focus,
+.hnui-form-item-has-warning .hnui-form-item-content select:focus,
+.hnui-form-item-has-warning .hnui-form-item-content textarea:focus {
+  border-color: var(--hnui-warning-color);
+}
+
+/* 成功状态 */
+.hnui-form-item-has-success .hnui-form-item-content input,
+.hnui-form-item-has-success .hnui-form-item-content select,
+.hnui-form-item-has-success .hnui-form-item-content textarea {
+  border-color: var(--hnui-success-color);
+}
+
+.hnui-form-item-has-success .hnui-form-item-content input:focus,
+.hnui-form-item-has-success .hnui-form-item-content select:focus,
+.hnui-form-item-has-success .hnui-form-item-content textarea:focus {
+  border-color: var(--hnui-success-color);
+}
+
+/* === 状态图标 === */
+.hnui-form-item-status-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.hnui-form-item-status-icon-success {
+  color: var(--hnui-success-color);
+}
+
+.hnui-form-item-status-icon-error {
+  color: var(--hnui-danger-color);
+}
+
+.hnui-form-item-status-icon-warning {
+  color: var(--hnui-warning-color);
+}
+
+/* === 布局方式 === */
+
+/* 右对齐（默认，常规） */
+.hnui-form-label-right .hnui-form-item-label {
+  width: 100px;
+  text-align: right;
+  padding-right: 16px;
+  justify-content: flex-end;
+}
+
+/* 左对齐 */
+.hnui-form-label-left .hnui-form-item-label {
+  width: 100px;
+  text-align: left;
+  padding-right: 16px;
+  justify-content: flex-start;
+}
+
+/* 顶部对齐 */
+.hnui-form-label-top .hnui-form-item {
+  flex-direction: column;
+}
+
+.hnui-form-label-top .hnui-form-item-label {
+  width: 100%;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+/* 纵向布局 */
+.hnui-form-layout-vertical .hnui-form-item {
+  flex-direction: column;
+}
+
+.hnui-form-layout-vertical .hnui-form-item-label {
+  width: 100%;
+  text-align: left;
+  padding-right: 0;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+/* 行内布局 */
+.hnui-form-layout-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hnui-form-layout-inline .hnui-form-item {
+  margin-bottom: 0;
+  flex: 0 0 auto;
+}
+
+.hnui-form-layout-inline .hnui-form-item-label {
+  width: auto;
+  padding-right: 8px;
+}
+
+.hnui-form-layout-inline .hnui-form-item-content {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+/* === 表单操作按钮 === */
+.hnui-form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.hnui-form-label-right .hnui-form-actions {
+  padding-left: 116px;
+}
+
+.hnui-form-label-left .hnui-form-actions {
+  padding-left: 116px;
+}
+
+/* === 动态表单项 === */
+.hnui-form-item-dynamic {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hnui-form-item-dynamic-content {
+  flex: 1;
+}
+
+.hnui-form-item-dynamic-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px dashed var(--hnui-border-color);
+  border-radius: 3px;
+  background-color: transparent;
+  color: var(--hnui-neutral-color-4);
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.hnui-form-item-dynamic-action:hover {
+  border-color: var(--hnui-brand-color-hover);
+  color: var(--hnui-brand-color-hover);
+}
+
+.hnui-form-item-dynamic-action-add {
+  border-style: dashed;
+}
+
+.hnui-form-item-dynamic-action-remove {
+  border-style: dashed;
+}
+
+/* === 表单特殊控件包装器 === */
+/* 多选选择器包装器 */
+.hnui-form-multi-select-wrapper {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background-color: transparent;
+}
+
+.hnui-form-multi-select-icon {
+  color: var(--hnui-neutral-color-4);
+  margin-left: auto;
+}
+
+/* 单选按钮组包装器 */
+.hnui-form-radio-group-wrapper {
+  display: flex;
+  gap: 32px;
+  padding: 8px 12px;
+  background-color: var(--hnui-neutral-color-7);
+  border-radius: 3px;
+}
+
+.hnui-form-radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 多选框组包装器 */
+.hnui-form-checkbox-group {
+  display: flex;
+  gap: 16px;
+}
+
+.hnui-form-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 滑块包装器 */
+.hnui-form-slider-wrapper {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  background-color: transparent;
+}
+
+.hnui-form-slider-wrapper input[type="range"] {
+  flex: 1;
+}
+
+/* 范围滑块 */
+.hnui-form-range-slider {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  background-color: transparent;
+}
+
+.hnui-form-range-slider-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background-color: var(--hnui-neutral-color-6);
+  border-radius: 2px;
+}
+
+.hnui-form-range-slider-range {
+  position: absolute;
+  height: 4px;
+  background-color: var(--hnui-brand-color);
+  border-radius: 2px;
+}
+
+.hnui-form-range-slider-handle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-color: var(--hnui-color-white);
+  border: 2px solid var(--hnui-brand-color);
+  border-radius: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.2s;
+}
+
+.hnui-form-range-slider-handle:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+/* 带图标的输入框包装器 */
+.hnui-form-input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hnui-form-input-icon-prefix {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--hnui-neutral-color-4);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hnui-form-input-icon-suffix {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--hnui-neutral-color-4);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG 图标支持 */
+.hnui-form-input-icon-prefix svg,
+.hnui-form-input-icon-suffix svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hnui-form-input-with-prefix {
+  padding-left: 36px !important;
+}
+
+.hnui-form-input-with-suffix {
+  padding-right: 36px !important;
+  flex: 1;
+}
+
+.hnui-form-input-lg {
+  height: 40px;
+}
+
+.hnui-form-actions-spaced {
+  margin-top: 16px;
+}
+
+/* === 帮助提示气泡 === */
+.hnui-form-tip-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  cursor: pointer;
+}
+
+.hnui-form-tooltip {
+  position: absolute;
+  z-index: 1000;
+  padding: 8px 12px;
+  background-color: var(--hnui-neutral-color-1);
+  color: var(--hnui-color-white);
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 250px;
+  word-wrap: break-word;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.hnui-form-tip-wrapper:hover .hnui-form-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hnui-form-tip-wrapper-hover .hnui-form-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hnui-form-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid var(--hnui-neutral-color-1);
+}
+
+/* #endregion form-all */

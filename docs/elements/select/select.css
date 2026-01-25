@@ -1,0 +1,296 @@
+@import url('../vars.css');
+
+/* #region select-all */
+@import "../checkbox/checkbox.css";
+
+/* 选择器容器 */
+.hnui-select {
+  position: relative;
+  display: inline-block;
+  width: 260px;
+  box-sizing: border-box;
+}
+
+.hnui-select .hnui-checkbox {
+  margin-right: 4px;
+}
+
+/* 选择器输入区域 */
+.hnui-select-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 30px 0 10px;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  background-color: transparent;
+  color: var(--hnui-text-color);
+  cursor: pointer;
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hnui-select-selector-hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+/* 选择器文本 */
+.hnui-select-selection-text {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* placeholder 样式 */
+.hnui-select-selection-placeholder {
+  opacity: 0.4;
+  color: var(--hnui-neutral-color-2);
+}
+
+/* 箭头图标容器 */
+.hnui-select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--hnui-neutral-color-4);
+  font-size: 12px;
+  transition: transform 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+  pointer-events: none;
+}
+
+/* 展开时箭头旋转 */
+.hnui-select.hnui-select-open .hnui-select-arrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* Hover 状态 */
+.hnui-select-selector:hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+/* Focus 状态 */
+.hnui-select.hnui-select-focused .hnui-select-selector,
+.hnui-select.hnui-select-open .hnui-select-selector {
+  z-index: 1;
+  border-color: var(--hnui-brand-color-normal);
+}
+
+/* Disabled 状态 */
+.hnui-select.hnui-select-disabled .hnui-select-selector {
+  background: var(--hnui-disabled-bg-color);
+  color: var(--hnui-disabled-color);
+  cursor: not-allowed;
+}
+.hnui-select.hnui-select-disabled:hover .hnui-select-selector {
+  border-color: var(--hnui-disabled-color);
+}
+
+/* 下拉菜单容器 */
+.hnui-select-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  max-height: 256px;
+  overflow-y: auto;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  box-sizing: border-box;
+  display: none;
+}
+
+.hnui-select-open .hnui-select-dropdown {
+  display: block;
+}
+
+/* 展示模式 - 下拉菜单占位不浮动 */
+.hnui-select-display .hnui-select-dropdown {
+  position: static;
+  margin-top: 4px;
+  display: block;
+}
+
+/* 下拉菜单选项列表 */
+.hnui-select .hnui-select-dropdown-list {
+  margin: 0 !important;
+  padding: 6px !important;
+  list-style: none;
+}
+
+/* 单个选项 */
+.hnui-select-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--hnui-neutral-color-2);
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.38, 0, 0.24, 1);
+  user-select: none;
+  opacity: 0.9;
+  padding: 4px 8px;
+  margin-top: 4px;
+}
+
+/* 选项 Hover 状态 */
+.hnui-select-option:hover {
+  background-color: var(--hnui-info-bg);
+}
+.hnui-select-option-hover {
+  background-color: var(--hnui-info-bg);
+}
+
+/* 选中的选项 */
+.hnui-select-option-selected {
+  background-color: var(--hnui-brand-color9);
+  color: var(--hnui-brand-color);
+  font-weight: 500;
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 禁用的选项 */
+.hnui-select-option-disabled {
+  color: var(--hnui-disabled-color);
+  cursor: not-allowed;
+}
+
+/* 选项文本 */
+.hnui-select-option-content {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 选中标记图标 */
+.hnui-select-option-check {
+  margin-left: 8px;
+  color: var(--hnui-brand-color-normal);
+  font-size: 12px;
+}
+
+/* === 尺寸变体 === */
+
+/* Small 尺寸 */
+.hnui-select-sm .hnui-select-selector {
+  min-height: 24px;
+  padding: 0 24px 0 8px;
+  font-size: 13px;
+}
+
+.hnui-select-sm .hnui-select-arrow {
+  right: 8px;
+}
+
+.hnui-select-sm .hnui-select-option {
+  min-height: 24px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+
+/* Large 尺寸 */
+.hnui-select-lg .hnui-select-selector {
+  min-height: 40px;
+  padding: 0 36px 0 12px;
+  font-size: 16px;
+}
+
+.hnui-select-lg .hnui-select-arrow {
+  right: 12px;
+  font-size: 14px;
+}
+
+.hnui-select-lg .hnui-select-option {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 16px;
+}
+
+/* === 多选模式 === */
+
+/* 多选选择器 */
+.hnui-select-multiple .hnui-select-selector {
+  min-height: 32px;
+  padding: 2px 30px 2px 4px;
+  flex-wrap: wrap;
+}
+
+/* 多选标签容器 */
+.hnui-select-selection-overflow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+  max-width: 100%;
+}
+/* === 分组选择器 === */
+
+/* 分组标题 */
+.hnui-select-option-group {
+  padding: 0;
+}
+
+.hnui-select-option-group-label {
+  padding: 8px 7px 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--hnui-neutral-color-4);
+  font-weight: 500;
+  cursor: default;
+  user-select: none;
+}
+
+.hnui-select-option-group-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 分组内的选项 */
+.hnui-select-option-group-list .hnui-select-option {
+  padding-left: 14px;
+}
+
+/* === 分割线选择器 === */
+
+/* 选项分割线 */
+.hnui-select-option-divider {
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--hnui-neutral-color-6);
+  border: none;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* === 辅助类 === */
+
+/* 完整宽度 */
+.hnui-select-block {
+  width: 100%;
+  display: block;
+}
+
+/* 隐藏原生 select（如果需要使用原生 select 作为底层） */
+.hnui-select-native {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: -1;
+}
+
+/* #endregion select-all */

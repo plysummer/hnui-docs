@@ -1,0 +1,363 @@
+@import url('../vars.css');
+/* #region upload-all */
+@import url("../button/button.css");
+/* ========== 基础上传按钮 ========== */
+.hnui-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  background: transparent;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.hnui-upload-btn:hover {
+  color: var(--hnui-brand-color-normal);
+  border-color: var(--hnui-brand-color-normal);
+}
+.hnui-upload-btn:hover .hnui-icon-upload {
+  color: var(--hnui-brand-color-normal);
+}
+.hnui-upload-btn-hover {
+  color: var(--hnui-brand-color-normal);
+  border-color: var(--hnui-brand-color-normal);
+}
+.hnui-upload-btn-hover .hnui-icon-upload {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-btn:active {
+  color: var(--hnui-brand-color-normal);
+  border-color: var(--hnui-brand-color-normal);
+}
+.hnui-upload-btn-active {
+  color: var(--hnui-brand-color-normal);
+  border-color: var(--hnui-brand-color-normal);
+  background: var(--hnui-brand-color9);
+}
+.hnui-upload-btn-active .hnui-icon-upload {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-btn .hnui-icon {
+  font-size: 16px;
+}
+
+/* ========== 拖拽上传区域 ========== */
+.hnui-upload-drag {
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px 24px;
+  border: 1px dashed var(--hnui-border-color);
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.hnui-upload-drag-text {
+  font-size: 14px;
+  color: var(--hnui-neutral-color-4);
+}
+.hnui-upload-drag-hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-drag:hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-drag:hover .hnui-upload-drag-text {
+  color: var(--hnui-brand-color-normal);
+}
+.hnui-upload-drag:hover .hnui-icon-upload {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-drag-hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-drag-hover .hnui-upload-drag-text {
+  color: var(--hnui-brand-color-normal);
+}
+.hnui-upload-drag-hover .hnui-icon-upload {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-drag-active {
+  border-color: var(--hnui-brand-color-normal);
+  background: var(--hnui-brand-color9);
+}
+.hnui-upload-drag-active .hnui-icon-upload {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-drag-active .hnui-upload-drag-text {
+  color: var(--hnui-brand-color-normal);
+}
+
+/* ========== 图片上传区域 ========== */
+.hnui-upload-image {
+  width: 148px;
+  height: 148px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--hnui-border-color);
+  border-radius: 3px;
+  background: var(--hnui-neutral-color-7);
+  cursor: pointer;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.hnui-upload-image-icon {
+  font-size: 32px;
+  color: var(--hnui-neutral-color-4);
+}
+
+.hnui-upload-image-text {
+  font-size: 14px;
+  color: var(--hnui-neutral-color-4);
+}
+
+.hnui-upload-image:hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-image:hover .hnui-upload-image-icon,
+.hnui-upload-image:hover .hnui-upload-image-text {
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-image-active {
+  border-color: var(--hnui-brand-color-normal);
+  background: var(--hnui-brand-color9);
+}
+
+.hnui-upload-image-active .hnui-upload-image-icon,
+.hnui-upload-image-active .hnui-upload-image-text {
+  color: var(--hnui-brand-color-normal);
+}
+.hnui-upload-image-hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-image-hover .hnui-upload-image-icon,
+.hnui-upload-image-hover .hnui-upload-image-text {
+  color: var(--hnui-brand-color-normal);
+}
+
+/* ========== 输入框上传 ========== */
+.hnui-upload-input-wrapper {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.hnui-upload-input {
+  flex: 1;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--hnui-text-color);
+  background: transparent;
+  border: 1px solid var(--hnui-border-color);
+  border-radius: 3px;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.hnui-upload-input::placeholder {
+  color: var(--hnui-neutral-color-4);
+}
+
+.hnui-upload-input:hover {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+.hnui-upload-input:focus {
+  border-color: var(--hnui-brand-color-normal);
+}
+
+/* ========== 批量上传 ========== */
+.hnui-upload-batch {
+  width: 100%;
+}
+
+.hnui-upload-batch-header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.hnui-upload-batch-tip {
+  font-size: 14px;
+  color: var(--hnui-neutral-color-4);
+}
+
+.hnui-upload-batch-area {
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px 24px;
+  border: 1px dashed var(--hnui-border-color);
+  border-radius: 3px;
+  background: transparent;
+  transition: all 0.3s;
+  user-select: none;
+}
+
+.hnui-upload-batch-text {
+  font-size: 14px;
+  color: var(--hnui-neutral-color-4);
+}
+
+.hnui-upload-batch-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* 文件列表表头 */
+.hnui-upload-file-header {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--hnui-neutral-color-4);
+  background: var(--hnui-neutral-color-7);
+  border-radius: 3px 3px 0 0;
+}
+
+.hnui-upload-file-header-name {
+  flex: 1;
+}
+
+.hnui-upload-file-header-size {
+  width: 120px;
+  text-align: center;
+}
+
+.hnui-upload-file-header-status {
+  width: 120px;
+  text-align: center;
+}
+
+.hnui-upload-file-header-action {
+  width: 120px;
+  text-align: center;
+}
+
+/* ========== 上传状态 ========== */
+/* 基础上传状态 */
+.hnui-upload-file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  min-height: 32px;
+}
+
+.hnui-upload-file-name {
+  flex: 1;
+  color: var(--hnui-text-color);
+  line-height: 22px;
+}
+
+.hnui-upload-file-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hnui-upload-progress-circle {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hnui-upload-progress-circle svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hnui-upload-progress-text {
+  color: var(--hnui-brand-color-normal);
+  font-size: 14px;
+}
+
+.hnui-upload-file-success {
+  color: var(--hnui-text-color);
+}
+
+.hnui-upload-file-success-icon {
+  font-size: 16px;
+  color: var(--hnui-success-color);
+  flex-shrink: 0;
+}
+
+.hnui-upload-file-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  color: var(--hnui-neutral-color-4);
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.hnui-upload-file-close:hover {
+  color: var(--hnui-text-color);
+  background: var(--hnui-neutral-color-7);
+}
+
+.hnui-upload-file-error {
+  color: var(--hnui-danger-color);
+}
+
+.hnui-upload-tip {
+  font-size: 14px;
+  color: var(--hnui-neutral-color-4);
+  margin-top: 8px;
+}
+
+.hnui-upload-tip-error {
+  color: var(--hnui-danger-color);
+}
+
+.hnui-icon-upload {
+  font-size: 32px;
+  color: var(--hnui-neutral-color-4);
+}
+/* #endregion upload-all */

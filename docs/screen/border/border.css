@@ -1,0 +1,81 @@
+@import '../vars.css';
+
+/* #region border-all */
+/* 边框表格 */
+.border-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.border-header,
+.border-row {
+  display: grid;
+  grid-template-columns: 80px 80px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.border-header {
+  color: var(--hn-text-level-3);
+  font-size: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(67, 159, 255, 0.2);
+}
+
+.border-row {
+  padding: 12px 0;
+}
+
+.border-name {
+  color: var(--hn-text-level-2);
+  font-size: 14px;
+}
+
+.border-spec {
+  color: var(--hn-text-level-2);
+  font-size: 14px;
+  font-family: var(--hn-font-family-num), 'Courier New', monospace;
+}
+
+.border-example {
+  width: 100%;
+  max-width: 400px;
+  height: 1px;
+}
+
+/* 圆角展示 */
+.radius-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.radius-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.radius-box {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(149, 195, 255, 0.1);
+  box-shadow: inset 0px 0px 16px 0px #63a7ff;
+}
+
+.radius-label {
+  color: var(--hn-color-text-white);
+  font-size: 14px;
+}
+
+.radius-value {
+  color: var(--hn-text-level-3);
+  font-size: 12px;
+  font-family: var(--hn-font-family-num), 'Courier New', monospace;
+}
+/* #endregion border-all */

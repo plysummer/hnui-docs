@@ -1,0 +1,208 @@
+@import url("../vars.css");
+
+/* #region steps-all */
+
+/* === 步骤条容器 === */
+.hnui-steps {
+  display: flex;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* 水平方向 */
+.hnui-steps-horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+/* 垂直方向 */
+.hnui-steps-vertical {
+  flex-direction: column;
+}
+
+/* === 单个步骤项 === */
+.hnui-steps-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+}
+
+/* 水平步骤项 */
+.hnui-steps-horizontal .hnui-steps-item {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+/* 垂直步骤项 */
+.hnui-steps-vertical .hnui-steps-item {
+  flex-direction: row;
+  min-height: 80px;
+  flex: none;
+  width: 100%;
+}
+
+.hnui-steps-vertical .hnui-steps-item:last-child {
+  min-height: auto;
+}
+
+/* === 步骤图标容器 === */
+.hnui-steps-item-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--hnui-neutral-color-5);
+  background-color: transparent;
+  color: var(--hnui-neutral-color-5);
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: all 0.3s;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.hnui-steps-item-icon .hnui-icon {
+  font-size: 12px;
+}
+
+.hnui-steps-item-icon-custom {
+  border-radius: 50%;
+  border: none;
+  font-size: 16px;
+}
+
+/* === 步骤内容 === */
+.hnui-steps-item-content {
+  flex: 1;
+}
+
+/* 水平布局内容 */
+.hnui-steps-horizontal .hnui-steps-item-content {
+  margin-left: 8px;
+  padding-right: 16px;
+  flex: 1;
+}
+
+/* 垂直布局内容 */
+.hnui-steps-vertical .hnui-steps-item-content {
+  margin-left: 16px;
+  padding-bottom: 20px;
+}
+
+/* 步骤标题 */
+.hnui-steps-item-title {
+  color: var(--hnui-neutral-color-4);
+  font-size: 14px;
+  line-height: 24px;
+  transition: color 0.3s;
+}
+
+/* 步骤描述 */
+.hnui-steps-item-description {
+  color: var(--hnui-neutral-color-4);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+/* === 连接线 === */
+.hnui-steps-item-tail {
+  position: absolute;
+  background-color: var(--hnui-neutral-color-6);
+  transition: background-color 0.3s;
+}
+
+/* 水平连接线 */
+.hnui-steps-horizontal .hnui-steps-item-tail {
+  position: absolute;
+  left: 80px;
+  right: 8px;
+  top: 11px;
+  height: 1px;
+}
+
+.hnui-steps-horizontal .hnui-steps-item:last-child .hnui-steps-item-tail {
+  display: none;
+}
+
+/* 垂直连接线 */
+.hnui-steps-vertical .hnui-steps-item-tail {
+  left: 11px;
+  top: 24px;
+  bottom: 0;
+  width: 1px;
+  height: calc(100% - 24px);
+}
+
+.hnui-steps-vertical .hnui-steps-item:last-child .hnui-steps-item-tail {
+  display: none;
+}
+
+/* === 已完成状态 === */
+.hnui-steps-item-finish .hnui-steps-item-icon {
+  border-color: var(--hnui-brand-color-normal);
+  background-color: transparent;
+  color: var(--hnui-brand-color-normal);
+}
+
+.hnui-steps-item-finish .hnui-steps-item-title {
+  color: var(--hnui-text-color);
+}
+
+.hnui-steps-item-finish .hnui-steps-item-tail {
+  background-color: var(--hnui-brand-color-normal);
+}
+
+/* === 进行中状态 === */
+.hnui-steps-item-process .hnui-steps-item-icon {
+  border-color: var(--hnui-brand-color-normal);
+  background-color: var(--hnui-brand-color-normal);
+  color: #ffffff;
+}
+
+.hnui-steps-item-process .hnui-steps-item-icon-custom {
+  background-color: transparent;
+  color: var(--hnui-brand-color-normal);
+}
+.hnui-steps-item-process .hnui-steps-item-title {
+  color: var(--hnui-brand-color-normal);
+  font-weight: 500;
+}
+
+/* === 未进行状态 === */
+.hnui-steps-item-wait .hnui-steps-item-icon {
+  border-color: var(--hnui-neutral-color-5);
+  background-color: transparent;
+  color: var(--hnui-neutral-color-5);
+}
+
+.hnui-steps-item-wait .hnui-steps-item-title {
+  color: var(--hnui-neutral-color-4);
+}
+
+/* === 暗色模式适配 === */
+.dark .hnui-steps-item-icon {
+  border-color: var(--hnui-neutral-color-5);
+  color: var(--hnui-neutral-color-5);
+}
+
+.dark .hnui-steps-item-title {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-steps-item-description {
+  color: var(--hnui-neutral-color-4);
+}
+
+.dark .hnui-steps-item-tail {
+  background-color: var(--hnui-neutral-color-6);
+}
+
+.dark .hnui-steps-item-finish .hnui-steps-item-title {
+  color: var(--hnui-neutral-color-2);
+}
+
+/* #endregion steps-all */
